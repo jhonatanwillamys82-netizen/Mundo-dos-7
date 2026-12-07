@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#171923">
+<meta name="description" content="Simulador de combate do RPG Mundo dos 7">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Mundo dos 7 — Simulador</title>
+<style>
+:root{color-scheme:dark;--bg:#101219;--panel:#1b1f2b;--panel2:#242a39;--line:#343b4d;--gold:#d7ad62;--text:#f3f0e8;--muted:#a8afbd;--green:#65c995;--red:#e47777;--blue:#7eb9ee}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#222638 0,#101219 55%);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+header{padding:22px 16px 14px;text-align:center;border-bottom:1px solid var(--line);background:#141722dd;position:sticky;top:0;z-index:3;backdrop-filter:blur(12px)}
+.kicker{color:var(--gold);letter-spacing:.22em;font-size:10px;font-weight:800}.brand{font-family:Georgia,serif;font-size:27px;letter-spacing:.06em;margin:4px 0}.subtitle{font-size:11px;color:var(--muted)}
+main{max-width:900px;margin:auto;padding:16px;display:grid;gap:14px}.panel{background:linear-gradient(145deg,#202534,#191d28);border:1px solid var(--line);border-radius:16px;padding:15px;box-shadow:0 8px 24px #0003}
+h2{font: bold 16px Georgia,serif;margin:0 0 12px;color:var(--gold)}h3{font-size:15px;margin:0 0 5px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}.muted{color:var(--muted)}.small{font-size:12px}.tiny{font-size:10px;color:var(--muted)}
+button{border:1px solid #6b5738;background:#4a3a25;color:#fff4df;border-radius:10px;padding:10px 13px;font-weight:700;cursor:pointer}button.secondary{background:var(--panel2);border-color:var(--line)}button.danger{background:#48272b;border-color:#784047}button:disabled{opacity:.4;cursor:not-allowed}
+input,select{width:100%;background:#111520;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:10px;font:inherit;min-width:0}label{display:grid;gap:5px;color:var(--muted);font-size:12px;flex:1;min-width:110px}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.unit{background:#151a25;border:1px solid var(--line);border-radius:13px;padding:12px}.unit.active{border-color:var(--gold);box-shadow:0 0 0 1px #d7ad6240}.bar{height:8px;background:#353b49;border-radius:10px;overflow:hidden;margin:5px 0 9px}.bar>i{display:block;height:100%;background:var(--green)}.bar.mana>i{background:var(--blue)}.stat{font-size:12px;color:var(--muted)}.stat b{color:var(--text)}.tag{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:3px 8px;font-size:10px;color:var(--muted);margin:2px}
+.actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.log{max-height:210px;overflow:auto;display:grid;gap:7px}.log p{margin:0;padding:8px 10px;border-left:2px solid var(--gold);background:#151a25;border-radius:5px;font-size:12px}
+.modal{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;padding:15px;z-index:10}.modal.open{display:flex}.dialog{width:min(520px,100%);max-height:90vh;overflow:auto;background:#1b1f2b;border:1px solid var(--gold);border-radius:16px;padding:17px}.dialog h2{margin-bottom:14px}.formstack{display:grid;gap:10px}.notice{padding:10px;border:1px solid #6a593b;background:#30291e;border-radius:10px;color:#f0d7a7;font-size:12px;line-height:1.45}
+footer{text-align:center;color:var(--muted);font-size:10px;padding:5px 20px 24px}
+@media(min-width:700px){main{grid-template-columns:1.15fr .85fr}.wide{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<header><div class="kicker">SISTEMA DE COMBATE</div><div class="brand">MUNDO DOS 7</div><div class="subtitle">SIMULADOR DE BATALHA • PROTÓTIPO 1</div></header>
+<main>
+<section class="panel wide">
+ <div class="row between"><h2>Estado da batalha</h2><span class="tag" id="roundTag">Rodada 1</span></div>
+ <div class="row between"><div><div class="tiny">TURNO ATUAL</div><h3 id="turnName">Nenhum participante</h3><div class="small muted" id="turnInfo">Adicione personagens ou monstros para começar.</div></div><div class="row"><button class="secondary" id="prevBtn">Voltar</button><button id="nextBtn">Próximo turno →</button></div></div>
+</section>
+<section class="panel wide">
+ <div class="row between"><h2>Participantes</h2><div class="row"><button id="addHero">+ Personagem</button><button class="secondary" id="addMonster">+ Monstro</button></div></div>
+ <div class="cards" id="units"></div>
+</section>
+<section class="panel">
+ <h2>Ações do turno</h2>
+ <div class="notice">Selecione uma ação. O D20 é rolado pelo simulador. A dificuldade de acerto e os valores de dano são configuráveis nesta versão inicial.</div>
+ <div class="actions" style="margin-top:10px">
+  <button id="basicBtn">Ataque básico</button><button class="secondary" id="skillBtn">Usar habilidade</button>
+  <button class="secondary" id="healBtn">Recuperar HP</button><button class="secondary" id="manaBtn">Recuperar Mana</button>
+  <button class="secondary" id="effectBtn">Adicionar efeito</button><button class="secondary" id="editBtn">Editar participante</button>
+ </div>
+ <p class="small muted" id="actionHint">Escolha o participante ativo e uma ação.</p>
+</section>
+<section class="panel">
+ <h2>Resumo rápido</h2><div id="summary" class="small muted">Nenhum participante cadastrado.</div>
+ <div style="margin-top:12px"><button class="secondary" id="resetBtn">Nova batalha (limpar turnos)</button></div>
+</section>
+<section class="panel wide">
+ <div class="row between"><h2>Registro da batalha</h2><button class="secondary" id="clearLog">Limpar registro</button></div>
+ <div class="log" id="log"><p>A batalha ainda não começou.</p></div>
+</section>
+<section class="panel wide">
+ <h2>Regras configuráveis do protótipo</h2>
+ <div class="grid3">
+  <label>Dificuldade para acertar (D20)<input id="difficulty" type="number" min="1" max="20" value="10"></label>
+  <label>Recuperação padrão de HP<input id="healAmount" type="number" min="0" value="10"></label>
+  <label>Recuperação padrão de Mana<input id="manaAmount" type="number" min="0" value="10"></label>
+ </div>
+ <p class="tiny">Os valores são exemplos iniciais. Ajuste-os às regras oficiais do Mundo dos 7.</p>
+</section>
+</main>
+<footer>Os dados ficam salvos neste navegador. Protótipo inicial — confirme as regras antes de usar em uma campanha oficial.</footer>
+
+<div class="modal" id="modal"><div class="dialog"><div class="row between"><h2 id="modalTitle">Participante</h2><button class="secondary" id="closeModal">✕</button></div><div id="modalBody"></div></div></div>
+<script>
+const $=s=>document.querySelector(s);
+let state=JSON.parse(localStorage.getItem('m7state')||'null')||{units:[],active:0,round:1,log:[],difficulty:10,heal:10,mana:10};
+const save=()=>{state.difficulty=+$('#difficulty').value||10;state.heal=+$('#healAmount').value||0;state.mana=+$('#manaAmount').value||0;localStorage.setItem('m7state',JSON.stringify(state));render()};
+const active=()=>state.units[state.active];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function log(msg){state.log.unshift(msg);state.log=state.log.slice(0,80);$('#log').innerHTML=state.log.map(x=>`<p>${x}</p>`).join('')}
+function render(){
+ $('#difficulty').value=state.difficulty;$('#healAmount').value=state.heal;$('#manaAmount').value=state.mana;
+ $('#roundTag').textContent='Rodada '+state.round;
+ const a=active();$('#turnName').textContent=a?a.name:'Nenhum participante';$('#turnInfo').textContent=a?`${a.kind} • ${a.race||'Sem raça'} • ${a.className||'Sem classe'}`:'Adicione personagens ou monstros para começar.';
+ $('#units').innerHTML=state.units.map((u,i)=>`<div class="unit ${i===state.active?'active':''}"><div class="row between"><h3>${esc(u.name)}</h3><span class="tag">${esc(u.kind)}</span></div><div class="stat">HP <b>${u.hp}/${u.maxHp}</b></div><div class="bar"><i style="width:${Math.max(0,Math.min(100,u.hp/u.maxHp*100))}%"></i></div><div class="stat">Mana <b>${u.mana}/${u.maxMana}</b></div><div class="bar mana"><i style="width:${Math.max(0,Math.min(100,u.mana/u.maxMana*100))}%"></i></div><div class="grid3"><div class="stat">Força<br><b>${u.str}</b></div><div class="stat">Magia<br><b>${u.magic}</b></div><div class="stat">Defesa<br><b>${u.def}</b></div></div><div style="margin-top:7px">${(u.effects||[]).map(e=>`<span class="tag">${esc(e.name)} (${e.turns})</span>`).join('')}</div><div class="row" style="margin-top:8px"><button class="secondary" data-select="${i}">${i===state.active?'Ativo':'Selecionar'}</button><button class="secondary" data-edit="${i}">Editar</button></div></div>`).join('')||'<p class="muted small">Adicione o primeiro participante.</p>';
+ $('#summary').innerHTML=state.units.length?state.units.map(u=>`${esc(u.name)}: ${u.hp} HP • ${u.mana} Mana`).join('<br>'):'Nenhum participante cadastrado.';
+ $('#log').innerHTML=state.log.map(x=>`<p>${x}</p>`).join('')||'<p>A batalha ainda não começou.</p>';
+ $('#nextBtn').disabled=!state.units.length;$('#prevBtn').disabled=!state.units.length;
+ document.querySelectorAll('[data-select]').forEach(b=>b.onclick=()=>{state.active=+b.dataset.select;save()});
+ document.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>openUnit(+b.dataset.edit));
+}
+function modal(title,content){$('#modalTitle').textContent=title;$('#modalBody').innerHTML=content;$('#modal').classList.add('open')}
+function close(){ $('#modal').classList.remove('open') }
+$('#closeModal').onclick=close;$('#modal').onclick=e=>{if(e.target.id==='modal')close()};
+function openUnit(index=null){
+ const u=index===null?{name:'',kind:'Personagem',race:'',className:'',level:1,hp:60,maxHp:60,mana:100,maxMana:100,str:0,magic:0,def:0}:state.units[index];
+ modal(index===null?'Adicionar participante':'Editar participante',`<form id="unitForm" class="formstack">
+ <label>Nome<input name="name" required value="${esc(u.name)}" placeholder="Ex.: Frosten"></label>
+ <div class="grid2"><label>Tipo<select name="kind"><option ${u.kind==='Personagem'?'selected':''}>Personagem</option><option ${u.kind==='Monstro'?'selected':''}>Monstro</option></select></label><label>Nível<input name="level" type="number" min="1" value="${u.level}"></label></div>
+ <div class="grid2"><label>Raça<input name="race" value="${esc(u.race)}"></label><label>Classe<input name="className" value="${esc(u.className)}"></label></div>
+ <div class="grid2"><label>HP atual<input name="hp" type="number" min="0" value="${u.hp}"></label><label>HP máximo<input name="maxHp" type="number" min="1" value="${u.maxHp}"></label></div>
+ <div class="grid2"><label>Mana atual<input name="mana" type="number" min="0" value="${u.mana}"></label><label>Mana máxima<input name="maxMana" type="number" min="0" value="${u.maxMana}"></label></div>
+ <div class="grid3"><label>Força<input name="str" type="number" value="${u.str}"></label><label>Magia<input name="magic" type="number" value="${u.magic}"></label><label>Defesa<input name="def" type="number" value="${u.def}"></label></div>
+ <button type="submit">Salvar participante</button>${index!==null?'<button type="button" class="danger" id="deleteUnit">Excluir participante</button>':''}</form>`);
+ $('#unitForm').onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));let obj={...u,...d,level:+d.level,hp:+d.hp,maxHp:+d.maxHp,mana:+d.mana,maxMana:+d.maxMana,str:+d.str,magic:+d.magic,def:+d.def,effects:u.effects||[],skills:u.skills||[]};obj.hp=Math.min(obj.hp,obj.maxHp);obj.mana=Math.min(obj.mana,obj.maxMana);if(index===null){state.units.push(obj);state.active=state.units.length-1;log(`${esc(obj.name)} entrou na batalha.`)}else state.units[index]=obj;close();save()};
+ if(index!==null)$('#deleteUnit').onclick=()=>{state.units.splice(index,1);state.active=Math.max(0,Math.min(state.active,state.units.length-1));close();log(`${esc(u.name)} saiu da batalha.`);save()};
+}
+$('#addHero').onclick=()=>openUnit();$('#addMonster').onclick=()=>{openUnit();$('#unitForm [name=kind]').value='Monstro'};
+function chooseTarget(title,callback){if(!state.units.length)return;modal(title,`<div class="formstack"><label>Alvo<select id="target">${state.units.map((u,i)=>`<option value="${i}">${esc(u.name)} — ${u.hp} HP</option>`).join('')}</select></label><button id="targetGo">Continuar</button></div>`);$('#targetGo').onclick=()=>{const n=+$('#target').value;close();callback(state.units[n],n)}}
+function roll(){return Math.floor(Math.random()*20)+1}
+function attack(isSkill){
+ const actor=active();if(!actor)return;
+ const content=`<div class="formstack">
+ <label>Nome da ${isSkill?'habilidade':'ação'}<input id="actName" value="${isSkill?'Nova habilidade':'Ataque básico'}"></label>
+ <div class="grid2"><label>Tipo<select id="actType"><option value="physical">Físico</option><option value="magic">Mágico</option></select></label><label>Força do ataque (base)<input id="power" type="number" value="${isSkill?5:3}"></label></div>
+ <div class="grid2"><label>Custo de Mana<input id="cost" type="number" min="0" value="${isSkill?10:0}"></label><label>Recarga em turnos<input id="cooldown" type="number" min="0" value="0"></label></div>
+ <label><input id="addAttr" type="checkbox" ${isSkill?'checked':''} style="width:auto"> Adicionar atributo (Força/Magia). Ataque básico não recebe bônus.</label>
+ <label>Alvo<select id="target">${state.units.map((u,i)=>i!==state.active?`<option value="${i}">${esc(u.name)} — ${u.hp} HP</option>`:'').join('')}</select></label>
+ <button id="doAttack">Rolar D20 e aplicar</button></div>`;
+ modal(isSkill?'Usar habilidade':'Ataque básico',content);
+ $('#doAttack').onclick=()=>{
+  const targetIndex=+$('#target').value,t=state.units[targetIndex];if(!t){alert('Adicione outro participante para ser o alvo.');return}
+  const cost=+$('#cost').value||0;if(actor.mana<cost){alert('Mana insuficiente.');return}
+  const name=$('#actName').value||'Ataque';const type=$('#actType').value;const power=+$('#power').value||0;const bonus=$('#addAttr').checked?(type==='physical'?actor.str:actor.magic):0;const die=roll();const dc=+$('#difficulty').value||10;actor.mana-=cost;
+  if(die>=dc){const damage=Math.max(1,power+bonus-t.def);t.hp=Math.max(0,t.hp-damage);log(`${esc(actor.name)} usou ${esc(name)}: D20 ${die} — acertou ${esc(t.name)} e causou ${damage} de dano. (Base ${power} + bônus ${bonus} − Defesa ${t.def})`);if(isSkill&&+$('#cooldown').value>0)log(`${esc(name)} entrou em recarga de ${+$('#cooldown').value} turno(s) — controle manual nesta versão.`)}
+  else log(`${esc(actor.name)} usou ${esc(name)}: D20 ${die} — errou o ataque contra ${esc(t.name)}.`);
+  close();save();
+ };
+}
+$('#basicBtn').onclick=()=>attack(false);$('#skillBtn').onclick=()=>attack(true);
+function resource(which){const u=active();if(!u)return;const amount=which==='hp'?+$('#healAmount').value:+$('#manaAmount').value;const key=which==='hp'?'hp':'mana',max=which==='hp'?'maxHp':'maxMana';const before=u[key];u[key]=Math.min(u[max],u[key]+amount);log(`${esc(u.name)} recuperou ${u[key]-before} ${which==='hp'?'HP':'Mana'}.`);save()}
+$('#healBtn').onclick=()=>resource('hp');$('#manaBtn').onclick=()=>resource('mana');
+$('#effectBtn').onclick=()=>{const u=active();if(!u)return;modal('Adicionar efeito',`<div class="formstack"><label>Nome do efeito<input id="effectName" placeholder="Ex.: Congelado"></label><label>Duração em turnos<input id="effectTurns" type="number" min="1" value="2"></label><button id="saveEffect">Aplicar efeito</button></div>`);$('#saveEffect').onclick=()=>{const n=$('#effectName').value.trim(),t=Math.max(1,+$('#effectTurns').value||1);if(!n)return;u.effects.push({name:n,turns:t});log(`${esc(u.name)} recebeu o efeito ${esc(n)} por ${t} turno(s).`);close();save()}};
+$('#editBtn').onclick=()=>{if(active())openUnit(state.active)};
+function advance(dir){if(!state.units.length)return;const old=state.active;state.active=(state.active+dir+state.units.length)%state.units.length;if(dir>0&&state.active===0)state.round++;const u=active();log(`Turno de ${esc(u.name)} — rodada ${state.round}.`);save()}
+$('#nextBtn').onclick=()=>advance(1);$('#prevBtn').onclick=()=>advance(-1);
+$('#resetBtn').onclick=()=>{if(confirm('Limpar o registro e reiniciar a ordem dos turnos? Os personagens serão mantidos.')){state.active=0;state.round=1;state.log=[];log('Nova batalha iniciada.');save()}};
+$('#clearLog').onclick=()=>{state.log=[];save()};['difficulty','healAmount','manaAmount'].forEach(id=>$('#'+id).onchange=save);
+render();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
