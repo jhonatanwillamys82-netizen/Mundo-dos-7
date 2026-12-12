@@ -1,4 +1,4 @@
-const CACHE = 'm7-combat-v6-gallery-fix1';
+const CACHE = 'm7-combat-v10-charlib-teams-aoe';
 const FILES = ['./', './index.html', './manifest.webmanifest'];
 
 self.addEventListener('install', e => {

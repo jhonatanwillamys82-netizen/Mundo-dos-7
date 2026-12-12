@@ -704,6 +704,19 @@ footer {
 .bestiary-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; align-items: center; }
 .bestiary-filters input, .bestiary-filters select { font-size: 13px; }
 #customThemeStyle { /* injected */ }
+
+.team-badge { display:inline-block; font-size:10px; font-weight:700; padding:2px 7px; border-radius:6px; margin-left:4px; }
+.team-1 { background:#3b82f6; color:#fff; }
+.team-2 { background:#ef4444; color:#fff; }
+.team-3 { background:#22c55e; color:#fff; }
+.team-4 { background:#a855f7; color:#fff; }
+.team-5 { background:#f59e0b; color:#111; }
+.team-none { background:var(--panel2); color:var(--muted); border:1px solid var(--line); }
+.charlib-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; margin-top: 12px; }
+.char-card { background: var(--unit-bg); border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
+.char-card h3 { margin: 0 0 4px; font-size: 15px; }
+.char-card .meta { font-size: 11px; color: var(--muted); margin-bottom: 8px; }
+.char-card .actions { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
 </style>
 </head>
 <body>
@@ -726,6 +739,7 @@ footer {
         <option value="gold">Dourado</option>
         <option value="crimson">Carmesim</option>
       </select>
+      <button type="button" class="secondary small-btn" id="openCharLibBtn" title="Biblioteca de Personagens">👤 Biblioteca</button>
       <button type="button" class="secondary small-btn" id="openBestiaryBtn" title="Abrir Bestiário">📖 Bestiário</button>
     </div>
   </div>
@@ -760,6 +774,7 @@ footer {
       <div class="row">
         <button id="addHero">+ Personagem</button>
         <button class="secondary" id="addMonster">+ Monstro</button>
+        <button class="secondary" id="addFromLibBtn" title="Adicionar da Biblioteca">+ Da Biblioteca</button>
       </div>
     </div>
     <div class="cards" id="units" style="margin-top:10px"></div>
@@ -771,6 +786,20 @@ footer {
       <button class="secondary" id="openChestBtn">Baú do grupo</button>
     </div>
     <div id="inventoryOverview" class="small muted" style="margin-top:8px">Selecione um personagem para administrar seus itens.</div>
+  </section>
+
+  <section class="panel wide" id="charLibPanel">
+    <div class="row between">
+      <div>
+        <h2 style="margin-bottom:2px">Biblioteca de Personagens</h2>
+        <div class="tiny">Cadastre personagens permanentemente e adicione-os às batalhas quando precisar.</div>
+      </div>
+      <button id="addCharLibBtn">+ Novo personagem</button>
+    </div>
+    <div class="bestiary-filters" style="margin-top:10px">
+      <input type="search" id="charLibSearch" placeholder="Pesquisar nome..." style="flex:1;min-width:140px">
+    </div>
+    <div id="charLibGrid" class="charlib-grid"></div>
   </section>
 
   <section class="panel wide" id="bestiaryPanel">
@@ -939,12 +968,15 @@ function ensureBaseStats(u) {
       ...s,
       useStr,
       useMagic,
+      aoeEnemies: !!s.aoeEnemies,
       cooldownLeft: Number(s.cooldownLeft) || 0
     };
   });
   u.effects = Array.isArray(u.effects) ? u.effects : [];
   u.inventory = Array.isArray(u.inventory) ? u.inventory : [];
   u.equipment = u.equipment && typeof u.equipment === 'object' ? u.equipment : { weapon: null, armor: null, accessory1: null, accessory2: null };
+  if (u.team === undefined || u.team === null) u.team = '';
+  if (u.fromCharLib === undefined) u.fromCharLib = null;
 }
 
 state.units.forEach(ensureBaseStats);
@@ -1033,6 +1065,7 @@ function render() {
         <div class="row" style="gap:6px">
           <span class="drag-handle" data-drag-index="${i}" title="Arraste para reordenar">☰</span>
           <h3 style="margin:0">${esc(u.name)}</h3>
+          ${u.team ? `<span class="team-badge team-${esc(String(u.team))}">Equipe ${esc(String(u.team))}</span>` : '<span class="team-badge team-none">Sem equipe</span>'}
         </div>
         <span class="tag">${esc(u.kind)}</span>
       </div>
@@ -1050,6 +1083,7 @@ function render() {
       <div class="row" style="margin-top:8px">
         <button class="secondary small-btn" data-select="${i}">${i === state.active ? 'Ativo' : 'Selecionar'}</button>
         <button class="secondary small-btn" data-edit="${i}">Editar</button>
+        <button class="secondary small-btn" data-set-team="${i}">Equipe</button>
         <button class="secondary small-btn" data-fx="${i}">Efeitos (${(u.effects || []).length})</button>
         <button class="secondary small-btn" data-inventory="${i}">Inventário (${(u.inventory || []).reduce((n,it)=>n+(Number(it.qty)||0),0)})</button>
       </div>
@@ -1063,6 +1097,7 @@ function render() {
   $('#log').innerHTML = state.log.map(x => `<p>${esc(x)}</p>`).join('') || '<p>A batalha ainda não começou.</p>';
   renderInventoryOverview();
   if (typeof renderBestiary === 'function') renderBestiary();
+  if (typeof renderCharLib === 'function') renderCharLib();
 
   $('#nextBtn').disabled = !state.units.length;
   $('#prevBtn').disabled = !state.units.length;
@@ -1073,6 +1108,7 @@ function render() {
     save();
   });
   document.querySelectorAll('[data-edit]').forEach(b => b.onclick = () => openUnit(+b.dataset.edit));
+  document.querySelectorAll('[data-set-team]').forEach(b => b.onclick = () => setUnitTeam(+b.dataset.setTeam));
   document.querySelectorAll('[data-fx]').forEach(b => b.onclick = () => openEffectsManager(+b.dataset.fx));
   document.querySelectorAll('[data-inventory]').forEach(b => b.onclick = () => openInventory(+b.dataset.inventory));
 
@@ -1557,6 +1593,7 @@ function openUnit(index = null) {
         cooldown: maxCd,
         useStr,
         useMagic,
+        aoeEnemies: !!(el.querySelector('[data-s=aoeEnemies]') && el.querySelector('[data-s=aoeEnemies]').checked),
         bonus: useStr || useMagic,
         cooldownLeft: keptCooldown
       };
@@ -1608,11 +1645,20 @@ function openUnit(index = null) {
 
   if (!isNew) {
     $('#deleteUnit').onclick = () => {
-      if (!confirm('Excluir este participante?')) return;
+      if (!confirm('Remover este participante da batalha?\n\nO cadastro permanente (Biblioteca/Bestiário) NÃO será apagado.')) return;
+      // Save last HP/Mana back to character library if applicable
+      if (u.fromCharLib && typeof charLib !== 'undefined') {
+        const libEntry = charLib.find(x => x.id === u.fromCharLib);
+        if (libEntry) {
+          libEntry.lastHp = u.hp;
+          libEntry.lastMana = u.mana;
+          saveCharLib();
+        }
+      }
       state.units.splice(index, 1);
       state.active = Math.max(0, Math.min(state.active, state.units.length - 1));
       close();
-      addLog(`${esc(u.name)} foi removido.`);
+      addLog(`${esc(u.name)} foi removido da batalha.`);
       save();
     };
   }
@@ -1643,6 +1689,10 @@ function skillEditor(s, i) {
           <label class="check-label"><input data-s="useMagic" type="checkbox" ${useMagic ? 'checked' : ''}> Adicionar Magia</label>
         </div>
       </div>
+      <div style="margin-top:8px">
+        <label class="check-label"><input data-s="aoeEnemies" type="checkbox" ${s.aoeEnemies ? 'checked' : ''}> Atinge todos os inimigos</label>
+        <div class="tiny muted">Quando marcado, a habilidade atinge todos os integrantes das equipes adversárias. O dano é calculado individualmente para cada alvo.</div>
+      </div>
     </div>
   `;
 }
@@ -1669,17 +1719,40 @@ function startAttack(isSkill) {
 
   const skillOptions = options.map((s, i) => `
     <option value="${i}" ${s.cooldownLeft > 0 ? 'disabled' : ''}>
-      ${esc(s.name)} (Pot: ${s.power} | ${skillAttrBadge(s)} | Mana: ${s.cost})${s.cooldownLeft > 0 ? ` — recarga ${s.cooldownLeft}` : ''}
+      ${esc(s.name)} (Pot: ${s.power} | ${skillAttrBadge(s)} | Mana: ${s.cost})${s.aoeEnemies ? ' [ÁREA]' : ''}${s.cooldownLeft > 0 ? ` — recarga ${s.cooldownLeft}` : ''}
     </option>
   `).join('');
 
-  const targetOptions = state.units.map((u, i) =>
-    i !== state.active ? `<option value="${i}">${esc(u.name)} — ${u.hp}/${u.maxHp} HP (Def: ${u.def})</option>` : ''
-  ).join('');
+  // Build target lists: enemies first (preferred for offensive), then allies, all selectable
+  const enemyIdx = getEnemyIndices(state.active);
+  const allyIdx = getAllyIndices(state.active);
+  const otherIdx = state.units.map((_, i) => i).filter(i => i !== state.active && !enemyIdx.includes(i) && !allyIdx.includes(i));
+
+  const makeOpt = (i, label) => {
+    const u = state.units[i];
+    const teamTag = u.team ? ` [Eq.${u.team}]` : '';
+    return `<option value="${i}">${esc(u.name)}${teamTag} — ${u.hp}/${u.maxHp} HP (Def: ${effectiveStats(u).def}) ${label}</option>`;
+  };
+  let targetOptions = '';
+  if (enemyIdx.length) {
+    targetOptions += `<optgroup label="Adversários">${enemyIdx.map(i => makeOpt(i, '')).join('')}</optgroup>`;
+  }
+  if (allyIdx.length) {
+    targetOptions += `<optgroup label="Aliados">${allyIdx.map(i => makeOpt(i, '(aliado)')).join('')}</optgroup>`;
+  }
+  if (otherIdx.length) {
+    targetOptions += `<optgroup label="Outros">${otherIdx.map(i => makeOpt(i, '')).join('')}</optgroup>`;
+  }
+  // Fallback if no grouping worked
+  if (!targetOptions) {
+    targetOptions = state.units.map((u, i) =>
+      i !== state.active ? makeOpt(i, '') : ''
+    ).join('');
+  }
 
   modal(isSkill ? 'Usar habilidade' : 'Ataque básico', `
     <div class="formstack">
-      <div class="tiny">Atacante: <b>${esc(actor.name)}</b> (Força: ${effectiveStats(actor).str} | Magia: ${effectiveStats(actor).magic} | Mana: ${actor.mana})</div>
+      <div class="tiny">Atacante: <b>${esc(actor.name)}</b>${actor.team ? ` <span class="team-badge team-${esc(String(actor.team))}">Eq. ${esc(String(actor.team))}</span>` : ''} (Força: ${effectiveStats(actor).str} | Magia: ${effectiveStats(actor).magic} | Mana: ${actor.mana})</div>
       ${isSkill ? `
         <label>Habilidade<select id="skillPick">${skillOptions}</select></label>
         <div class="notice" id="skillPreview"></div>
@@ -1703,7 +1776,8 @@ function startAttack(isSkill) {
           </div>
         </div>
       `}
-      <label>Alvo<select id="target">${targetOptions}</select></label>
+      <div id="aoeNotice" class="notice" style="display:none">Esta habilidade <b>atinge todos os inimigos</b>. O alvo individual abaixo é ignorado; todos os adversários serão atingidos com cálculo individual de Defesa.</div>
+      <label id="targetLabel">Alvo<select id="target">${targetOptions}</select></label>
       <button id="continueAttack">Continuar</button>
     </div>
   `, { floating: true });
@@ -1719,7 +1793,7 @@ function startAttack(isSkill) {
         const sBonus = $('#useStrPick').checked ? (Number(effectiveStats(actor).str) || 0) : 0;
         const mBonus = $('#useMagicPick').checked ? (Number(effectiveStats(actor).magic) || 0) : 0;
         const raw = (Number(sk.power) || 0) + sBonus + mBonus;
-        $('#skillPreview').innerHTML = `${sk.description ? esc(sk.description) + '<br>' : ''}Potência base: <b>${sk.power}</b> + Bônus: <b>${sBonus + mBonus}</b> = <b>${raw}</b> antes da Defesa | Custo: <b>${sk.cost} Mana</b>`;
+        $('#skillPreview').innerHTML = `${sk.description ? esc(sk.description) + '<br>' : ''}Potência base: <b>${sk.power}</b> + Bônus: <b>${sBonus + mBonus}</b> = <b>${raw}</b> antes da Defesa | Custo: <b>${sk.cost} Mana</b>${sk.aoeEnemies ? ' | <b>ATINGE TODOS OS INIMIGOS</b>' : ''}`;
       };
       updatePreview();
       $('#useStrPick').onchange = updatePreview;
@@ -1729,19 +1803,33 @@ function startAttack(isSkill) {
     $('#skillPick').onchange = syncSkillUI;
   }
 
-  $('#continueAttack').onclick = () => {
-    const targetVal = $('#target').value;
-    if (targetVal === '' || targetVal === null) {
-      alert('Adicione outro participante para ser o alvo.');
-      return;
-    }
-    const targetIndex = +targetVal;
-    const t = state.units[targetIndex];
-    if (!t) {
-      alert('Adicione outro participante para ser o alvo.');
-      return;
-    }
+  // Update AoE notice when skill changes
+  const updateAoeUI = () => {
+    if (!isSkill) return;
+    const sk = options[+$('#skillPick').value];
+    const isAoe = sk && sk.aoeEnemies;
+    const notice = $('#aoeNotice');
+    const tLabel = $('#targetLabel');
+    if (notice) notice.style.display = isAoe ? '' : 'none';
+    if (tLabel) tLabel.style.display = isAoe ? 'none' : '';
+  };
+  if (isSkill) {
+    const prevSync = $('#skillPick').onchange;
+    $('#skillPick').onchange = function() {
+      if (typeof prevSync === 'function') prevSync();
+      // re-run skill UI sync
+      const idx = +$('#skillPick').value;
+      const sk = options[idx];
+      if (sk) {
+        $('#useStrPick').checked = !!sk.useStr;
+        $('#useMagicPick').checked = !!sk.useMagic;
+      }
+      updateAoeUI();
+    };
+    updateAoeUI();
+  }
 
+  $('#continueAttack').onclick = () => {
     let sk = isSkill ? options[+$('#skillPick').value] : null;
     if (isSkill && !sk) return;
     if (isSkill && sk.cooldownLeft > 0) {
@@ -1757,7 +1845,8 @@ function startAttack(isSkill) {
         cost: Math.max(0, Number(sk.cost) || 0),
         cooldown: Math.max(0, Number(sk.cooldown) || 0),
         useStr: $('#useStrPick').checked,
-        useMagic: $('#useMagicPick').checked
+        useMagic: $('#useMagicPick').checked,
+        aoeEnemies: !!sk.aoeEnemies
       };
     } else {
       data = {
@@ -1766,7 +1855,8 @@ function startAttack(isSkill) {
         cost: 0,
         cooldown: 0,
         useStr: $('#basicUseStr').checked,
-        useMagic: $('#basicUseMagic').checked
+        useMagic: $('#basicUseMagic').checked,
+        aoeEnemies: false
       };
     }
 
@@ -1775,8 +1865,115 @@ function startAttack(isSkill) {
       return;
     }
 
+    // AoE: hit all enemies
+    if (data.aoeEnemies) {
+      const enemies = getEnemyIndices(state.active);
+      if (!enemies.length) {
+        alert('Não há adversários para atingir. Defina equipes ou adicione participantes de outras equipes.');
+        return;
+      }
+      chooseOutcomeAoE(actor, enemies, data, sk);
+      return;
+    }
+
+    const targetVal = $('#target').value;
+    if (targetVal === '' || targetVal === null) {
+      alert('Adicione outro participante para ser o alvo.');
+      return;
+    }
+    const targetIndex = +targetVal;
+    const t = state.units[targetIndex];
+    if (!t) {
+      alert('Adicione outro participante para ser o alvo.');
+      return;
+    }
+
+    // Friendly fire warning
+    if (sameTeam(actor, t)) {
+      if (!confirm(`"${t.name}" pertence à mesma equipe de "${actor.name}". Deseja realmente continuar o ataque contra um aliado?`)) {
+        return;
+      }
+    }
+
     chooseOutcome(actor, t, targetIndex, data, sk);
   };
+}
+
+function chooseOutcomeAoE(actor, enemyIndices, data, skill) {
+  const strBonus = data.useStr ? (Number(effectiveStats(actor).str) || 0) : 0;
+  const magBonus = data.useMagic ? (Number(effectiveStats(actor).magic) || 0) : 0;
+  const totalBeforeDef = data.power + strBonus + magBonus;
+  const names = enemyIndices.map(i => state.units[i].name).join(', ');
+
+  modal('Resultado da rolagem (Área — todos os inimigos)', `
+    <div class="formstack">
+      <div class="notice">
+        <b>${esc(actor.name)}</b> usa <b>${esc(data.name)}</b> contra todos os adversários:<br>
+        <b>${esc(names)}</b><br>
+        Potência base: <b>${data.power}</b>${data.useStr ? ` + Força (${strBonus})` : ''}${data.useMagic ? ` + Magia (${magBonus})` : ''} = <b>${totalBeforeDef}</b> antes da Defesa de cada alvo.<br>
+        Custo: <b>${data.cost} Mana</b> (descontado uma única vez).
+      </div>
+      <button id="normal">1. Acerto normal (em todos)</button>
+      <button id="critical">2. Acerto crítico ×2 (em todos)</button>
+      <button class="secondary" id="fail">3. Falha normal (0 de dano em todos)</button>
+      <button class="danger" id="criticalFail">4. Erro crítico (recebe Força do primeiro inimigo)</button>
+      <button class="secondary" id="cancel">Cancelar</button>
+    </div>
+  `, { floating: true });
+
+  $('#cancel').onclick = close;
+  const go = (result) => resolveAttackAoE(result, actor, enemyIndices, data, skill);
+  $('#normal').onclick = () => go('normal');
+  $('#critical').onclick = () => go('critical');
+  $('#fail').onclick = () => go('fail');
+  $('#criticalFail').onclick = () => go('criticalFail');
+}
+
+function resolveAttackAoE(result, actor, enemyIndices, data, skill) {
+  const strBonus = data.useStr ? (Number(effectiveStats(actor).str) || 0) : 0;
+  const magBonus = data.useMagic ? (Number(effectiveStats(actor).magic) || 0) : 0;
+  const raw = data.power + strBonus + magBonus;
+
+  pushUndoSnapshot(`${actor.name} — ${data.name} (área)`);
+
+  // Mana once
+  actor.mana = Math.max(0, actor.mana - data.cost);
+  if (skill && data.cooldown > 0) skill.cooldownLeft = data.cooldown;
+
+  if (result === 'fail') {
+    addLog(`${esc(actor.name)} usou ${esc(data.name)} em área e falhou. Nenhum dano. Mana gasta: ${data.cost}.`);
+    close();
+    save();
+    render();
+    return;
+  }
+
+  if (result === 'criticalFail') {
+    const first = state.units[enemyIndices[0]];
+    const dmg = Number(effectiveStats(first).str) || 0;
+    actor.hp = Math.max(0, actor.hp - dmg);
+    addLog(`${esc(actor.name)} errou criticamente ${esc(data.name)} em área e recebeu ${dmg} de dano (Força de ${esc(first.name)}). Mana gasta: ${data.cost}. HP: ${actor.hp}/${actor.maxHp}.`);
+    close();
+    save();
+    render();
+    return;
+  }
+
+  const details = [];
+  enemyIndices.forEach(idx => {
+    const target = state.units[idx];
+    if (!target) return;
+    let amount = Math.max(0, raw - (Number(effectiveStats(target).def) || 0));
+    if (result === 'critical') amount = amount * 2;
+    amount = Math.max(0, Math.floor(amount));
+    target.hp = Math.max(0, target.hp - amount);
+    details.push(`${esc(target.name)}: ${amount} dano (Def ${effectiveStats(target).def}) → HP ${target.hp}/${target.maxHp}`);
+  });
+
+  addLog(`${esc(actor.name)} usou ${esc(data.name)} em área (${result === 'critical' ? 'crítico' : 'normal'}) contra ${enemyIndices.length} inimigo(s). Mana gasta: ${data.cost}. ${details.join(' | ')}`);
+  close();
+  save();
+  render();
 }
 
 function chooseOutcome(actor, target, targetIndex, data, skill) {
@@ -2187,6 +2384,279 @@ $('#skillBtn').onclick = () => startAttack(true);
 
 
 // ========== BESTIÁRIO v5 ==========
+
+// ========== EQUIPES ==========
+function setUnitTeam(index) {
+  const u = state.units[index];
+  if (!u) return;
+  modal('Definir equipe — ' + esc(u.name), `
+    <div class="formstack">
+      <div class="notice">Equipes são por batalha. Integrantes da mesma equipe são aliados. Equipes diferentes são adversários.</div>
+      <label>Equipe
+        <select id="teamPick">
+          <option value="" ${!u.team ? 'selected' : ''}>Sem equipe</option>
+          <option value="1" ${u.team == '1' || u.team == 1 ? 'selected' : ''}>Equipe 1</option>
+          <option value="2" ${u.team == '2' || u.team == 2 ? 'selected' : ''}>Equipe 2</option>
+          <option value="3" ${u.team == '3' || u.team == 3 ? 'selected' : ''}>Equipe 3</option>
+          <option value="4" ${u.team == '4' || u.team == 4 ? 'selected' : ''}>Equipe 4</option>
+          <option value="5" ${u.team == '5' || u.team == 5 ? 'selected' : ''}>Equipe 5</option>
+        </select>
+      </label>
+      <button id="saveTeamBtn">Salvar equipe</button>
+      <button class="secondary" id="cancelTeamBtn">Cancelar</button>
+    </div>
+  `);
+  $('#cancelTeamBtn').onclick = close;
+  $('#saveTeamBtn').onclick = () => {
+    u.team = $('#teamPick').value || '';
+    close();
+    save();
+    render();
+  };
+}
+
+function sameTeam(a, b) {
+  if (!a || !b) return false;
+  const ta = String(a.team || '');
+  const tb = String(b.team || '');
+  if (!ta || !tb) return false;
+  return ta === tb;
+}
+
+function isEnemy(actor, target) {
+  if (!actor || !target) return true;
+  // If either has no team, treat as enemy (open targeting)
+  if (!actor.team || !target.team) return true;
+  return String(actor.team) !== String(target.team);
+}
+
+function getEnemyIndices(actorIndex) {
+  const actor = state.units[actorIndex];
+  return state.units.map((u, i) => i).filter(i => i !== actorIndex && isEnemy(actor, state.units[i]));
+}
+
+function getAllyIndices(actorIndex) {
+  const actor = state.units[actorIndex];
+  return state.units.map((u, i) => i).filter(i => i !== actorIndex && sameTeam(actor, state.units[i]));
+}
+
+// ========== BIBLIOTECA DE PERSONAGENS ==========
+let charLib = [];
+try {
+  charLib = JSON.parse(localStorage.getItem('m7charlib') || '[]') || [];
+  if (!Array.isArray(charLib)) charLib = [];
+} catch (e) { charLib = []; }
+
+function saveCharLib() {
+  try { localStorage.setItem('m7charlib', JSON.stringify(charLib)); } catch (e) {}
+}
+
+function renderCharLib() {
+  const grid = $('#charLibGrid');
+  if (!grid) return;
+  const q = ($('#charLibSearch')?.value || '').toLowerCase().trim();
+  let list = charLib.slice();
+  if (q) list = list.filter(c => (c.name || '').toLowerCase().includes(q));
+
+  if (!list.length) {
+    grid.innerHTML = '<p class="small muted" style="grid-column:1/-1">Nenhum personagem na biblioteca. Clique em "+ Novo personagem" para cadastrar.</p>';
+    return;
+  }
+
+  grid.innerHTML = list.map(c => `
+    <div class="char-card" data-char-id="${esc(c.id)}">
+      <h3>${esc(c.name)}</h3>
+      <div class="meta">${esc(c.race || '—')} · ${esc(c.className || '—')} · Nv. ${c.level || 1}</div>
+      <div class="stat">HP ${c.maxHp || 0} · Mana ${c.maxMana || 0}</div>
+      <div class="stat">For ${c.str || 0} · Mag ${c.magic || 0} · Def ${c.def || 0}</div>
+      <div class="actions">
+        <button class="small-btn" data-charlib-add="${esc(c.id)}">+ Batalha</button>
+        <button class="secondary small-btn" data-charlib-edit="${esc(c.id)}">Editar</button>
+        <button class="danger small-btn" data-charlib-del="${esc(c.id)}">Excluir</button>
+      </div>
+    </div>
+  `).join('');
+
+  grid.querySelectorAll('[data-charlib-add]').forEach(b => b.onclick = () => addCharFromLib(b.dataset.charlibAdd));
+  grid.querySelectorAll('[data-charlib-edit]').forEach(b => b.onclick = () => openCharLibEditor(b.dataset.charlibEdit));
+  grid.querySelectorAll('[data-charlib-del]').forEach(b => b.onclick = () => {
+    const id = b.dataset.charlibDel;
+    const c = charLib.find(x => x.id === id);
+    if (!c || !confirm(`Excluir permanentemente "${c.name}" da Biblioteca?\\n\\nParticipantes já em batalha NÃO serão afetados.`)) return;
+    charLib = charLib.filter(x => x.id !== id);
+    saveCharLib();
+    renderCharLib();
+  });
+}
+
+function openCharLibEditor(id = null) {
+  const isNew = !id;
+  const c = isNew ? {
+    id: 'char-' + Date.now(),
+    name: '', race: '', className: '', level: 1,
+    maxHp: 60, maxMana: 100, str: 0, magic: 0, def: 0,
+    lastHp: 60, lastMana: 100,
+    skills: [], description: ''
+  } : JSON.parse(JSON.stringify(charLib.find(x => x.id === id) || {}));
+  if (!c.id) c.id = 'char-' + Date.now();
+  const skills = c.skills || [];
+
+  modal(isNew ? 'Novo personagem (Biblioteca)' : 'Editar personagem (Biblioteca)', `
+    <form id="charLibForm" class="formstack">
+      <label>Nome<input name="name" required value="${esc(c.name)}" placeholder="Ex.: Frosten"></label>
+      <div class="grid2">
+        <label>Raça<input name="race" value="${esc(c.race || '')}"></label>
+        <label>Classe<input name="className" value="${esc(c.className || '')}"></label>
+      </div>
+      <label>Nível<input name="level" type="number" min="1" value="${c.level || 1}"></label>
+      <div class="grid2">
+        <label>HP máximo<input name="maxHp" type="number" min="1" value="${c.maxHp || 60}"></label>
+        <label>Mana máxima<input name="maxMana" type="number" min="0" value="${c.maxMana || 100}"></label>
+      </div>
+      <div class="grid3">
+        <label>Força<input name="str" type="number" value="${c.str || 0}"></label>
+        <label>Magia<input name="magic" type="number" value="${c.magic || 0}"></label>
+        <label>Defesa<input name="def" type="number" value="${c.def || 0}"></label>
+      </div>
+      <label>Observações<textarea name="description">${esc(c.description || '')}</textarea></label>
+      <div class="row between" style="margin-top:10px">
+        <h3 style="margin:0">Habilidades</h3>
+        <button type="button" class="secondary small-btn" id="addCharSkill">+ Habilidade</button>
+      </div>
+      <div id="charSkillList">${skills.map((s, i) => skillEditor(s, i)).join('')}</div>
+      <div class="row" style="margin-top:14px">
+        <button type="submit">Salvar na Biblioteca</button>
+        <button type="button" class="secondary" id="cancelCharLib">Cancelar</button>
+      </div>
+    </form>
+  `);
+
+  $('#addCharSkill').onclick = () => {
+    const list = $('#charSkillList');
+    const i = list.querySelectorAll('.skill').length;
+    list.insertAdjacentHTML('beforeend', skillEditor({ name: '', power: 5, cost: 0, cooldown: 0, useStr: true, useMagic: false, aoeEnemies: false, description: '' }, i));
+  };
+  $('#cancelCharLib').onclick = close;
+
+  $('#charLibForm').onsubmit = e => {
+    e.preventDefault();
+    const fd = new FormData(e.target);
+    const obj = {
+      id: c.id,
+      name: (fd.get('name') || '').trim(),
+      race: (fd.get('race') || '').trim(),
+      className: (fd.get('className') || '').trim(),
+      level: Number(fd.get('level')) || 1,
+      maxHp: Number(fd.get('maxHp')) || 60,
+      maxMana: Number(fd.get('maxMana')) || 0,
+      str: Number(fd.get('str')) || 0,
+      magic: Number(fd.get('magic')) || 0,
+      def: Number(fd.get('def')) || 0,
+      description: (fd.get('description') || '').trim(),
+      lastHp: c.lastHp != null ? c.lastHp : (Number(fd.get('maxHp')) || 60),
+      lastMana: c.lastMana != null ? c.lastMana : (Number(fd.get('maxMana')) || 0),
+      skills: []
+    };
+    if (!obj.name) { alert('Informe o nome.'); return; }
+    document.querySelectorAll('#charSkillList .skill').forEach(skEl => {
+      const get = k => skEl.querySelector(`[data-s="${k}"]`);
+      const name = (get('name')?.value || '').trim();
+      if (!name) return;
+      obj.skills.push({
+        name,
+        description: get('description')?.value || '',
+        power: Number(get('power')?.value) || 0,
+        cost: Number(get('cost')?.value) || 0,
+        cooldown: Number(get('cooldown')?.value) || 0,
+        useStr: !!get('useStr')?.checked,
+        useMagic: !!get('useMagic')?.checked,
+        aoeEnemies: !!get('aoeEnemies')?.checked,
+        cooldownLeft: 0
+      });
+    });
+    const idx = charLib.findIndex(x => x.id === obj.id);
+    if (idx >= 0) charLib[idx] = obj;
+    else charLib.push(obj);
+    saveCharLib();
+    close();
+    renderCharLib();
+    addLog(`Personagem "${obj.name}" ${isNew ? 'cadastrado' : 'atualizado'} na Biblioteca.`);
+  };
+}
+
+function addCharFromLib(id) {
+  const c = charLib.find(x => x.id === id);
+  if (!c) { alert('Personagem não encontrado na Biblioteca.'); return; }
+
+  modal('Adicionar à batalha — ' + esc(c.name), `
+    <div class="formstack">
+      <div class="notice">Como deseja iniciar este personagem?</div>
+      <button id="addFullHp">HP e Mana cheios</button>
+      <button class="secondary" id="addLastValues">Manter valores anteriores (HP ${c.lastHp != null ? c.lastHp : c.maxHp} / Mana ${c.lastMana != null ? c.lastMana : c.maxMana})</button>
+      <button class="secondary" id="cancelAddChar">Cancelar</button>
+    </div>
+  `);
+
+  const doAdd = (useFull) => {
+    const hp = useFull ? (Number(c.maxHp) || 60) : (c.lastHp != null ? Number(c.lastHp) : Number(c.maxHp) || 60);
+    const mana = useFull ? (Number(c.maxMana) || 0) : (c.lastMana != null ? Number(c.lastMana) : Number(c.maxMana) || 0);
+    const copy = {
+      name: c.name,
+      kind: 'Personagem',
+      race: c.race || '',
+      className: c.className || '',
+      level: c.level || 1,
+      hp: Math.min(hp, Number(c.maxHp) || 60),
+      maxHp: Number(c.maxHp) || 60,
+      mana: Math.min(mana, Number(c.maxMana) || 0),
+      maxMana: Number(c.maxMana) || 0,
+      str: Number(c.str) || 0,
+      magic: Number(c.magic) || 0,
+      def: Number(c.def) || 0,
+      effects: [],
+      skills: (c.skills || []).map(s => ({
+        name: s.name,
+        description: s.description || '',
+        power: Number(s.power) || 0,
+        cost: Number(s.cost) || 0,
+        cooldown: Number(s.cooldown) || 0,
+        useStr: !!s.useStr,
+        useMagic: !!s.useMagic,
+        aoeEnemies: !!s.aoeEnemies,
+        cooldownLeft: 0
+      })),
+      inventory: [],
+      equipment: { weapon: null, armor: null, accessory1: null, accessory2: null },
+      baseStats: {
+        maxHp: Number(c.maxHp) || 60,
+        maxMana: Number(c.maxMana) || 0,
+        str: Number(c.str) || 0,
+        magic: Number(c.magic) || 0,
+        def: Number(c.def) || 0
+      },
+      team: '',
+      fromCharLib: c.id
+    };
+    // Avoid duplicate names in battle
+    const same = state.units.filter(u => u.name === copy.name || u.name.startsWith(copy.name + ' #')).length;
+    if (same > 0) copy.name = copy.name + ' #' + (same + 1);
+
+    ensureBaseStats(copy);
+    pushUndoSnapshot('Adicionar personagem da Biblioteca');
+    state.units.push(copy);
+    if (state.units.length === 1) state.active = 0;
+    addLog(`${esc(copy.name)} entrou na batalha a partir da Biblioteca (${useFull ? 'HP/Mana cheios' : 'valores anteriores'}).`);
+    close();
+    save();
+    render();
+  };
+
+  $('#addFullHp').onclick = () => doAdd(true);
+  $('#addLastValues').onclick = () => doAdd(false);
+  $('#cancelAddChar').onclick = close;
+}
+
+
 let bestiary = [];
 try {
   bestiary = JSON.parse(localStorage.getItem('m7bestiary') || '[]') || [];
@@ -2513,6 +2983,7 @@ function openCreatureEditor(id = null) {
         cooldown: Number(get('cooldown')?.value) || 0,
         useStr: !!get('useStr')?.checked,
         useMagic: !!get('useMagic')?.checked,
+        aoeEnemies: !!get('aoeEnemies')?.checked,
         cooldownLeft: 0
       });
     });
@@ -2595,9 +3066,46 @@ if ($('#openBestiaryBtn')) $('#openBestiaryBtn').onclick = () => {
   if (el) el.oninput = el.onchange = renderBestiary;
 });
 
+// Wire character library
+if ($('#addCharLibBtn')) $('#addCharLibBtn').onclick = () => openCharLibEditor();
+if ($('#openCharLibBtn')) $('#openCharLibBtn').onclick = () => {
+  const panel = $('#charLibPanel');
+  if (panel) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+};
+if ($('#addFromLibBtn')) $('#addFromLibBtn').onclick = () => {
+  if (!charLib.length) {
+    alert('A Biblioteca está vazia. Cadastre um personagem primeiro.');
+    const panel = $('#charLibPanel');
+    if (panel) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    return;
+  }
+  // Quick pick list
+  modal('Adicionar da Biblioteca', `
+    <div class="formstack">
+      <label>Personagem
+        <select id="pickCharLib">
+          ${charLib.map(c => `<option value="${esc(c.id)}">${esc(c.name)} (Nv.${c.level||1})</option>`).join('')}
+        </select>
+      </label>
+      <button id="confirmPickChar">Continuar</button>
+      <button class="secondary" id="cancelPickChar">Cancelar</button>
+    </div>
+  `);
+  $('#cancelPickChar').onclick = close;
+  $('#confirmPickChar').onclick = () => {
+    const id = $('#pickCharLib').value;
+    close();
+    addCharFromLib(id);
+  };
+};
+if ($('#charLibSearch')) {
+  $('#charLibSearch').oninput = renderCharLib;
+}
+
 // Initial render of bestiary will be called from main render or here
 
 renderBestiary();
+renderCharLib();
 render();
 
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
