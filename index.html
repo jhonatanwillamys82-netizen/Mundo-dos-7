@@ -136,6 +136,134 @@
   --shadow: 0 8px 24px rgba(0, 0, 0, 0.8);
   --modal-backdrop: rgba(0, 0, 0, 0.82);
 }
+:root[data-theme="purple"] {
+  color-scheme: dark;
+  --bg: #12081c;
+  --bg-grad: radial-gradient(ellipse at top, #2a1440 0, #12081c 60%);
+  --header-bg: #1a0f28e6;
+  --panel: #1e1230;
+  --panel-grad: linear-gradient(145deg, #281840, #180f28);
+  --panel2: #2e1a48;
+  --unit-bg: #160e24;
+  --input-bg: #0e0818;
+  --line: #4a2d6e;
+  --gold: #c9a0ff;
+  --gold-shadow: #c9a0ff40;
+  --btn-bg: #4a2a7a;
+  --btn-border: #7b4db8;
+  --btn-text: #f3e8ff;
+  --danger-bg: #4a1f35;
+  --danger-border: #8c3860;
+  --danger-text: #ffdce8;
+  --notice-bg: #241538;
+  --notice-border: #5a3a88;
+  --notice-text: #e0c8ff;
+  --text: #f0e6ff;
+  --muted: #b09acc;
+  --bar-bg: #2e2048;
+  --green: #6ee7b7;
+  --red: #f472b6;
+  --blue: #a78bfa;
+  --shadow: 0 8px 24px rgba(20, 8, 40, 0.5);
+  --modal-backdrop: rgba(12, 4, 24, 0.75);
+}
+
+:root[data-theme="green"] {
+  color-scheme: dark;
+  --bg: #081410;
+  --bg-grad: radial-gradient(ellipse at top, #122a1e 0, #081410 60%);
+  --header-bg: #0c1c14e6;
+  --panel: #10241c;
+  --panel-grad: linear-gradient(145deg, #153028, #0c1c16);
+  --panel2: #1a3a2c;
+  --unit-bg: #0c1c14;
+  --input-bg: #06120c;
+  --line: #2a5a40;
+  --gold: #86efac;
+  --gold-shadow: #86efac40;
+  --btn-bg: #166534;
+  --btn-border: #22c55e;
+  --btn-text: #ecfdf5;
+  --danger-bg: #3f1f1f;
+  --danger-border: #7f2a2a;
+  --danger-text: #fecaca;
+  --notice-bg: #14281c;
+  --notice-border: #2d6a4f;
+  --notice-text: #bbf7d0;
+  --text: #ecfdf5;
+  --muted: #86a89a;
+  --bar-bg: #1e3a2c;
+  --green: #4ade80;
+  --red: #f87171;
+  --blue: #5eead4;
+  --shadow: 0 8px 24px rgba(4, 20, 12, 0.45);
+  --modal-backdrop: rgba(4, 16, 10, 0.72);
+}
+
+:root[data-theme="gold"] {
+  color-scheme: dark;
+  --bg: #1a1408;
+  --bg-grad: radial-gradient(ellipse at top, #3a2c12 0, #1a1408 60%);
+  --header-bg: #221a0ee6;
+  --panel: #2a2210;
+  --panel-grad: linear-gradient(145deg, #362c14, #221a0c);
+  --panel2: #3e3218;
+  --unit-bg: #1e180c;
+  --input-bg: #14100a;
+  --line: #6a5630;
+  --gold: #f0c14e;
+  --gold-shadow: #f0c14e44;
+  --btn-bg: #8a6a20;
+  --btn-border: #c9a227;
+  --btn-text: #fff8e6;
+  --danger-bg: #4a2020;
+  --danger-border: #8c3838;
+  --danger-text: #ffd6d6;
+  --notice-bg: #2e2410;
+  --notice-border: #8a6a28;
+  --notice-text: #f5e6b8;
+  --text: #f8f0d8;
+  --muted: #b8a878;
+  --bar-bg: #3a3018;
+  --green: #86efac;
+  --red: #f87171;
+  --blue: #fcd34d;
+  --shadow: 0 8px 24px rgba(30, 20, 4, 0.5);
+  --modal-backdrop: rgba(20, 14, 4, 0.75);
+}
+
+:root[data-theme="crimson"] {
+  color-scheme: dark;
+  --bg: #1a080c;
+  --bg-grad: radial-gradient(ellipse at top, #3a121c 0, #1a080c 60%);
+  --header-bg: #220e14e6;
+  --panel: #2a1018;
+  --panel-grad: linear-gradient(145deg, #3a1824, #200c14);
+  --panel2: #3e1824;
+  --unit-bg: #1e0c12;
+  --input-bg: #14080c;
+  --line: #6a3040;
+  --gold: #f0a0b0;
+  --gold-shadow: #f0a0b040;
+  --btn-bg: #8a2840;
+  --btn-border: #c94060;
+  --btn-text: #fff0f4;
+  --danger-bg: #4a1820;
+  --danger-border: #8c3040;
+  --danger-text: #ffd6dc;
+  --notice-bg: #2e1018;
+  --notice-border: #8a3048;
+  --notice-text: #f5c8d0;
+  --text: #fce8ec;
+  --muted: #c09098;
+  --bar-bg: #3a1824;
+  --green: #6ee7b7;
+  --red: #f87171;
+  --blue: #f9a8d4;
+  --shadow: 0 8px 24px rgba(30, 8, 14, 0.5);
+  --modal-backdrop: rgba(20, 6, 10, 0.75);
+}
+
 
 * { box-sizing: border-box; }
 body {
@@ -593,8 +721,11 @@ footer {
         <option value="blue">Azul</option>
         <option value="light">Branco / Claro</option>
         <option value="black">Preto</option>
+        <option value="purple">Roxo</option>
+        <option value="green">Verde</option>
+        <option value="gold">Dourado</option>
+        <option value="crimson">Carmesim</option>
       </select>
-      <button type="button" class="secondary small-btn" id="openThemePersonalizer" title="Personalizar cores do tema">🎨 Personalizar</button>
       <button type="button" class="secondary small-btn" id="openBestiaryBtn" title="Abrir Bestiário">📖 Bestiário</button>
     </div>
   </div>
@@ -737,331 +868,44 @@ footer {
 
 <script>
 const $ = s => document.querySelector(s);
-const escEarly = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-
-const BUILTIN_THEMES = ['default', 'blue', 'light', 'black'];
 const THEME_COLORS = {
   default: '#171923',
   blue: '#0a172e',
   light: '#ffffff',
-  black: '#000000'
+  black: '#000000',
+  purple: '#1a0f28',
+  green: '#0c1c14',
+  gold: '#221a0e',
+  crimson: '#220e14'
 };
 
-// Default CSS variable values for each built-in theme (for personalizer reset/preview)
-const THEME_DEFAULTS = {
-  default: {
-    '--bg': '#101219', '--bg-grad': 'radial-gradient(ellipse at top, #222638 0, #101219 55%)',
-    '--header-bg': '#141722dd', '--panel': '#1b1f2b', '--panel-grad': 'linear-gradient(145deg, #202534, #191d28)',
-    '--panel2': '#242a39', '--unit-bg': '#151a25', '--input-bg': '#111520', '--line': '#343b4d',
-    '--gold': '#d7ad62', '--gold-shadow': '#d7ad6240', '--btn-bg': '#4a3a25', '--btn-border': '#6b5738',
-    '--btn-text': '#fff4df', '--danger-bg': '#48272b', '--danger-border': '#784047', '--danger-text': '#ffdce0',
-    '--notice-bg': '#30291e', '--notice-border': '#6a593b', '--notice-text': '#f0d7a7',
-    '--text': '#f3f0e8', '--muted': '#a8afbd', '--bar-bg': '#353b49', '--green': '#65c995',
-    '--red': '#e47777', '--blue': '#7eb9ee', '--shadow': '0 8px 24px rgba(0, 0, 0, 0.25)',
-    '--modal-backdrop': 'rgba(0, 0, 0, 0.65)'
-  },
-  blue: {
-    '--bg': '#081224', '--bg-grad': 'radial-gradient(ellipse at top, #12284d 0, #081224 60%)',
-    '--header-bg': '#0a172ee6', '--panel': '#0f203d', '--panel-grad': 'linear-gradient(145deg, #13284b, #0d1c36)',
-    '--panel2': '#173059', '--unit-bg': '#0b182e', '--input-bg': '#071020', '--line': '#234375',
-    '--gold': '#5ec2ff', '--gold-shadow': '#5ec2ff44', '--btn-bg': '#184e8a', '--btn-border': '#3b82d6',
-    '--btn-text': '#eef7ff', '--danger-bg': '#4d1f2d', '--danger-border': '#8c3850', '--danger-text': '#ffdce5',
-    '--notice-bg': '#102a4f', '--notice-border': '#2c62a8', '--notice-text': '#cce6ff',
-    '--text': '#ebf4ff', '--muted': '#98b4d8', '--bar-bg': '#1c355e', '--green': '#4ade80',
-    '--red': '#f87171', '--blue': '#38bdf8', '--shadow': '0 8px 24px rgba(2, 10, 28, 0.45)',
-    '--modal-backdrop': 'rgba(3, 10, 24, 0.72)'
-  },
-  light: {
-    '--bg': '#f2f4f8', '--bg-grad': 'radial-gradient(ellipse at top, #ffffff 0, #e8ecf3 65%)',
-    '--header-bg': '#ffffffeb', '--panel': '#ffffff', '--panel-grad': 'linear-gradient(145deg, #ffffff, #f7f9fc)',
-    '--panel2': '#e9eef6', '--unit-bg': '#f8fafd', '--input-bg': '#ffffff', '--line': '#cbd5e1',
-    '--gold': '#8c5a12', '--gold-shadow': '#8c5a1233', '--btn-bg': '#8c5a12', '--btn-border': '#70460b',
-    '--btn-text': '#ffffff', '--danger-bg': '#fee2e2', '--danger-border': '#ef4444', '--danger-text': '#991b1b',
-    '--notice-bg': '#fef3c7', '--notice-border': '#d97706', '--notice-text': '#78350f',
-    '--text': '#1e293b', '--muted': '#475569', '--bar-bg': '#cbd5e1', '--green': '#16a34a',
-    '--red': '#dc2626', '--blue': '#0284c7', '--shadow': '0 6px 20px rgba(15, 23, 42, 0.08)',
-    '--modal-backdrop': 'rgba(15, 23, 42, 0.45)'
-  },
-  black: {
-    '--bg': '#000000', '--bg-grad': 'linear-gradient(180deg, #070707 0, #000000 100%)',
-    '--header-bg': '#050505eb', '--panel': '#0c0c0c', '--panel-grad': 'linear-gradient(145deg, #111111, #080808)',
-    '--panel2': '#181818', '--unit-bg': '#090909', '--input-bg': '#030303', '--line': '#2a2a2a',
-    '--gold': '#e5c17b', '--gold-shadow': '#e5c17b38', '--btn-bg': '#262118', '--btn-border': '#6e5936',
-    '--btn-text': '#fff7e6', '--danger-bg': '#2e1114', '--danger-border': '#6e262d', '--danger-text': '#ffd6da',
-    '--notice-bg': '#17140e', '--notice-border': '#524329', '--notice-text': '#ebd4a7',
-    '--text': '#f5f5f5', '--muted': '#9e9e9e', '--bar-bg': '#242424', '--green': '#4ade80',
-    '--red': '#f87171', '--blue': '#60a5fa', '--shadow': '0 8px 24px rgba(0, 0, 0, 0.8)',
-    '--modal-backdrop': 'rgba(0, 0, 0, 0.82)'
-  }
-};
-
-const COLOR_GROUPS = [
-  { title: 'Fundos', vars: [
-    { key: '--bg', label: 'Fundo principal' },
-    { key: '--header-bg', label: 'Fundo do cabeçalho' },
-    { key: '--panel', label: 'Fundo dos painéis' },
-    { key: '--panel2', label: 'Fundo secundário / cartões' },
-    { key: '--unit-bg', label: 'Fundo dos participantes' },
-    { key: '--input-bg', label: 'Fundo dos campos' }
-  ]},
-  { title: 'Botões', vars: [
-    { key: '--btn-bg', label: 'Fundo dos botões' },
-    { key: '--btn-border', label: 'Borda dos botões' },
-    { key: '--btn-text', label: 'Texto dos botões' },
-    { key: '--danger-bg', label: 'Botão de exclusão (fundo)' },
-    { key: '--danger-border', label: 'Botão de exclusão (borda)' },
-    { key: '--danger-text', label: 'Botão de exclusão (texto)' }
-  ]},
-  { title: 'Textos', vars: [
-    { key: '--text', label: 'Texto principal' },
-    { key: '--muted', label: 'Texto secundário / descrições' },
-    { key: '--gold', label: 'Destaques / títulos dourados' }
-  ]},
-  { title: 'Outros elementos', vars: [
-    { key: '--line', label: 'Bordas e linhas' },
-    { key: '--bar-bg', label: 'Fundo das barras (HP/Mana)' },
-    { key: '--green', label: 'Barra de HP / positivo' },
-    { key: '--red', label: 'Dano / negativo' },
-    { key: '--blue', label: 'Barra de Mana / mágico' },
-    { key: '--notice-bg', label: 'Avisos (fundo)' },
-    { key: '--notice-border', label: 'Avisos (borda)' },
-    { key: '--notice-text', label: 'Avisos (texto)' },
-    { key: '--modal-backdrop', label: 'Fundo de modais' }
-  ]}
-];
-
-let customThemes = {};
-try {
-  customThemes = JSON.parse(localStorage.getItem('m7customThemes') || '{}') || {};
-} catch (e) { customThemes = {}; }
-
-function saveCustomThemes() {
-  try { localStorage.setItem('m7customThemes', JSON.stringify(customThemes)); } catch (e) {}
-}
-
-function getThemeVars(themeId) {
-  if (BUILTIN_THEMES.includes(themeId)) return { ...THEME_DEFAULTS[themeId] };
-  if (customThemes[themeId] && customThemes[themeId].vars) return { ...customThemes[themeId].vars };
-  return { ...THEME_DEFAULTS.default };
-}
-
-function injectCustomVars(vars) {
-  let styleEl = document.getElementById('customThemeStyle');
-  if (!styleEl) {
-    styleEl = document.createElement('style');
-    styleEl.id = 'customThemeStyle';
-    document.head.appendChild(styleEl);
-  }
-  const rules = Object.entries(vars).map(([k, v]) => `${k}:${v};`).join('');
-  styleEl.textContent = `:root{${rules}}`;
-}
-
-function clearCustomVars() {
-  const styleEl = document.getElementById('customThemeStyle');
-  if (styleEl) styleEl.textContent = '';
-}
-
-function populateThemeSelect(selected) {
-  const sel = $('#themeSelect');
-  if (!sel) return;
-  const current = selected || sel.value || 'default';
-  sel.innerHTML = `
-    <option value="default">Padrão</option>
-    <option value="blue">Azul</option>
-    <option value="light">Branco / Claro</option>
-    <option value="black">Preto</option>
-    ${Object.keys(customThemes).map(id => `<option value="${id}">${escEarly(customThemes[id].name || id)}</option>`).join('')}
-  `;
-  sel.value = current;
-  if (sel.value !== current && !BUILTIN_THEMES.includes(current) && !customThemes[current]) {
-    sel.value = 'default';
-  }
-}
+const BUILTIN_THEMES = ['default', 'blue', 'light', 'black', 'purple', 'green', 'gold', 'crimson'];
 
 function applyTheme(theme) {
-  const isBuiltin = BUILTIN_THEMES.includes(theme);
-  const isCustom = !isBuiltin && customThemes[theme];
-  const valid = isBuiltin || isCustom ? theme : 'default';
-
-  if (isBuiltin) {
-    document.documentElement.setAttribute('data-theme', valid);
-    clearCustomVars();
-  } else if (isCustom) {
-    document.documentElement.setAttribute('data-theme', 'default'); // base
-    injectCustomVars(customThemes[valid].vars || THEME_DEFAULTS.default);
-  } else {
-    document.documentElement.setAttribute('data-theme', 'default');
-    clearCustomVars();
-  }
-
+  const valid = BUILTIN_THEMES.includes(theme) ? theme : 'default';
+  document.documentElement.setAttribute('data-theme', valid);
+  // Clear any leftover custom style from previous version
+  const styleEl = document.getElementById('customThemeStyle');
+  if (styleEl) styleEl.textContent = '';
   const meta = $('#metaThemeColor');
-  if (meta) {
-    const vars = getThemeVars(valid);
-    meta.setAttribute('content', vars['--header-bg'] || vars['--bg'] || THEME_COLORS.default);
-  }
-  populateThemeSelect(valid);
+  if (meta) meta.setAttribute('content', THEME_COLORS[valid] || THEME_COLORS.default);
+  const sel = $('#themeSelect');
+  if (sel && sel.value !== valid) sel.value = valid;
   try { localStorage.setItem('m7theme', valid); } catch (e) {}
 }
 
-function openThemePersonalizer() {
-  const currentTheme = localStorage.getItem('m7theme') || 'default';
-  const baseVars = getThemeVars(currentTheme);
-  let workingVars = { ...baseVars };
-  let editingId = BUILTIN_THEMES.includes(currentTheme) ? null : currentTheme;
-  let themeName = editingId ? (customThemes[editingId]?.name || 'Tema personalizado') : 'Novo tema';
-
-  const buildForm = () => {
-    const groupsHtml = COLOR_GROUPS.map(g => `
-      <div class="theme-group">
-        <h4>${g.title}</h4>
-        ${g.vars.map(v => {
-          const val = workingVars[v.key] || '#000000';
-          // For gradients or complex, show as text only; color picker for simple hex
-          const isSimpleColor = /^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/.test(val) || /^rgba?\(/.test(val);
-          return `
-            <div class="color-row" data-var="${v.key}">
-              <label>${v.label}</label>
-              ${isSimpleColor && val.startsWith('#') ? `<input type="color" value="${val.length === 9 ? val.slice(0,7) : val}" data-color="${v.key}">` : ''}
-              <input type="text" value="${esc(val)}" data-hex="${v.key}" placeholder="#hex ou valor CSS">
-            </div>`;
-        }).join('')}
-      </div>
-    `).join('');
-
-    return `
-      <div class="theme-personalizer">
-        <div class="notice">Altere as cores abaixo. A pré-visualização é aplicada imediatamente. Salve para criar ou atualizar um tema personalizado.</div>
-        <label>Nome do tema<input id="themeNameInput" value="${esc(themeName)}" placeholder="Ex.: Tema Roxo"></label>
-        <div class="row" style="margin:8px 0;flex-wrap:wrap;gap:6px">
-          <button type="button" id="saveThemeBtn">Salvar tema</button>
-          <button type="button" class="secondary" id="saveAsNewThemeBtn">Salvar como novo</button>
-          <button type="button" class="secondary" id="duplicateThemeBtn">Duplicar</button>
-          ${editingId ? '<button type="button" class="danger" id="deleteThemeBtn">Excluir tema</button>' : ''}
-          <button type="button" class="secondary" id="resetThemePreviewBtn">Restaurar padrão atual</button>
-        </div>
-        ${groupsHtml}
-        <div class="row" style="margin-top:12px">
-          <button type="button" class="secondary" id="closePersonalizer">Fechar</button>
-        </div>
-      </div>
-    `;
-  };
-
-  modal('Personalizador de Temas', buildForm());
-
-  const applyPreview = () => {
-    injectCustomVars(workingVars);
-    document.documentElement.setAttribute('data-theme', 'default');
-  };
-  applyPreview();
-
-  const bindInputs = () => {
-    document.querySelectorAll('[data-color]').forEach(inp => {
-      inp.oninput = () => {
-        const key = inp.dataset.color;
-        workingVars[key] = inp.value;
-        const hexInp = document.querySelector(`[data-hex="${key}"]`);
-        if (hexInp) hexInp.value = inp.value;
-        applyPreview();
-      };
-    });
-    document.querySelectorAll('[data-hex]').forEach(inp => {
-      inp.onchange = () => {
-        const key = inp.dataset.hex;
-        workingVars[key] = inp.value.trim();
-        const colorInp = document.querySelector(`[data-color="${key}"]`);
-        if (colorInp && /^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/.test(inp.value.trim())) {
-          colorInp.value = inp.value.trim();
-        }
-        applyPreview();
-      };
-    });
-  };
-  bindInputs();
-
-  $('#themeNameInput').oninput = e => { themeName = e.target.value; };
-
-  $('#saveThemeBtn').onclick = () => {
-    const name = ($('#themeNameInput').value || 'Tema personalizado').trim();
-    if (!name) { alert('Informe um nome para o tema.'); return; }
-    if (editingId) {
-      customThemes[editingId] = { name, vars: { ...workingVars } };
-    } else {
-      const id = 'custom-' + Date.now();
-      customThemes[id] = { name, vars: { ...workingVars } };
-      editingId = id;
-    }
-    saveCustomThemes();
-    applyTheme(editingId);
-    alert('Tema salvo: ' + name);
-    // refresh modal content a bit
-    $('#themeNameInput').value = name;
-  };
-
-  $('#saveAsNewThemeBtn').onclick = () => {
-    const name = ($('#themeNameInput').value || 'Tema personalizado').trim() + ' (cópia)';
-    const id = 'custom-' + Date.now();
-    customThemes[id] = { name, vars: { ...workingVars } };
-    saveCustomThemes();
-    editingId = id;
-    themeName = name;
-    applyTheme(id);
-    alert('Novo tema criado: ' + name);
-    $('#themeNameInput').value = name;
-  };
-
-  if ($('#duplicateThemeBtn')) {
-    $('#duplicateThemeBtn').onclick = () => {
-      const name = (themeName || 'Tema') + ' (cópia)';
-      const id = 'custom-' + Date.now();
-      customThemes[id] = { name, vars: { ...workingVars } };
-      saveCustomThemes();
-      editingId = id;
-      themeName = name;
-      applyTheme(id);
-      alert('Tema duplicado: ' + name);
-      $('#themeNameInput').value = name;
-    };
+// Migrate: if old custom theme id was saved, fall back to default
+(function initTheme() {
+  let saved = 'default';
+  try { saved = localStorage.getItem('m7theme') || 'default'; } catch (e) {}
+  if (!BUILTIN_THEMES.includes(saved)) {
+    saved = 'default';
+    try { localStorage.setItem('m7theme', saved); } catch (e) {}
   }
+  applyTheme(saved);
+})();
 
-  if ($('#deleteThemeBtn')) {
-    $('#deleteThemeBtn').onclick = () => {
-      if (!editingId || !confirm('Excluir este tema personalizado?')) return;
-      delete customThemes[editingId];
-      saveCustomThemes();
-      applyTheme('default');
-      close();
-      alert('Tema excluído.');
-    };
-  }
-
-  $('#resetThemePreviewBtn').onclick = () => {
-    const base = BUILTIN_THEMES.includes(currentTheme) ? currentTheme : 'default';
-    workingVars = { ...THEME_DEFAULTS[base] };
-    // rebuild would be ideal, but for simplicity re-apply and update inputs
-    document.querySelectorAll('[data-hex]').forEach(inp => {
-      const key = inp.dataset.hex;
-      if (workingVars[key]) inp.value = workingVars[key];
-    });
-    document.querySelectorAll('[data-color]').forEach(inp => {
-      const key = inp.dataset.color;
-      if (workingVars[key] && workingVars[key].startsWith('#')) inp.value = workingVars[key].slice(0,7);
-    });
-    applyPreview();
-  };
-
-  $('#closePersonalizer').onclick = () => {
-    // restore the saved theme
-    applyTheme(localStorage.getItem('m7theme') || 'default');
-    close();
-  };
-}
-
-// Initial theme
-populateThemeSelect(localStorage.getItem('m7theme') || 'default');
-applyTheme(localStorage.getItem('m7theme') || 'default');
 $('#themeSelect').onchange = e => applyTheme(e.target.value);
-if ($('#openThemePersonalizer')) $('#openThemePersonalizer').onclick = openThemePersonalizer;
 
 const fresh = () => ({ units: [], active: 0, round: 1, log: [], heal: 10, mana: 10, chest: [] });
 let state;
@@ -2497,7 +2341,19 @@ function openCreatureEditor(id = null) {
         <label>Nível<input name="level" type="number" min="1" value="${c.level || 1}"></label>
       </div>
       <label class="check-label"><input name="isBoss" type="checkbox" ${c.isBoss ? 'checked' : ''}> É chefe?</label>
-      <label>URL da imagem (opcional)<input name="image" value="${esc(c.image || '')}" placeholder="https://..."></label>
+      <div style="margin:8px 0">
+        <div class="tiny" style="margin-bottom:6px">IMAGEM DA CRIATURA</div>
+        <div id="creatureImagePreview" style="margin-bottom:8px;min-height:80px;display:flex;align-items:center;justify-content:center;background:var(--panel2);border-radius:10px;border:1px solid var(--line);overflow:hidden">
+          ${c.image ? `<img src="${esc(c.image)}" alt="Prévia" style="max-width:100%;max-height:160px;object-fit:contain">` : '<span class="muted small">Nenhuma imagem selecionada</span>'}
+        </div>
+        <div class="row" style="flex-wrap:wrap;gap:6px">
+          <button type="button" class="secondary small-btn" id="selectCreatureImageBtn">📷 Selecionar imagem</button>
+          <button type="button" class="secondary small-btn" id="removeCreatureImageBtn" style="${c.image ? '' : 'display:none'}">Remover imagem</button>
+        </div>
+        <input type="file" id="creatureImageFile" accept="image/*" style="display:none" capture="environment">
+        <input type="hidden" name="image" id="creatureImageData" value="${esc(c.image || '')}">
+        <p class="tiny muted" style="margin-top:4px">Escolha uma foto da galeria. A imagem será comprimida e salva junto com a ficha.</p>
+      </div>
       <div class="grid2">
         <label>HP máximo<input name="maxHp" type="number" min="1" value="${c.maxHp || 60}"></label>
         <label>Mana máxima<input name="maxMana" type="number" min="0" value="${c.maxMana || 50}"></label>
@@ -2535,6 +2391,91 @@ function openCreatureEditor(id = null) {
 
   $('#cancelCreature').onclick = close;
 
+  // Image from gallery handling
+  let currentImageData = c.image || '';
+  const previewEl = $('#creatureImagePreview');
+  const hiddenInput = $('#creatureImageData');
+  const removeBtn = $('#removeCreatureImageBtn');
+
+  const updatePreview = (dataUrl) => {
+    currentImageData = dataUrl || '';
+    if (hiddenInput) hiddenInput.value = currentImageData;
+    if (previewEl) {
+      if (currentImageData) {
+        previewEl.innerHTML = `<img src="${currentImageData}" alt="Prévia" style="max-width:100%;max-height:160px;object-fit:contain">`;
+        if (removeBtn) removeBtn.style.display = '';
+      } else {
+        previewEl.innerHTML = '<span class="muted small">Nenhuma imagem selecionada</span>';
+        if (removeBtn) removeBtn.style.display = 'none';
+      }
+    }
+  };
+
+  const compressImage = (file, maxWidth = 400, quality = 0.7) => {
+    return new Promise((resolve, reject) => {
+      if (!file || !file.type.startsWith('image/')) {
+        reject(new Error('Arquivo inválido'));
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          try {
+            let w = img.width;
+            let h = img.height;
+            if (w > maxWidth) {
+              h = Math.round(h * (maxWidth / w));
+              w = maxWidth;
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            const dataUrl = canvas.toDataURL('image/jpeg', quality);
+            // Limit size roughly (~150KB)
+            if (dataUrl.length > 200000 && quality > 0.4) {
+              resolve(canvas.toDataURL('image/jpeg', 0.45));
+            } else {
+              resolve(dataUrl);
+            }
+          } catch (err) {
+            reject(err);
+          }
+        };
+        img.onerror = () => reject(new Error('Não foi possível ler a imagem'));
+        img.src = ev.target.result;
+      };
+      reader.onerror = () => reject(new Error('Erro ao ler o arquivo'));
+      reader.readAsDataURL(file);
+    });
+  };
+
+  if ($('#selectCreatureImageBtn')) {
+    $('#selectCreatureImageBtn').onclick = () => {
+      const fileInput = $('#creatureImageFile');
+      if (fileInput) fileInput.click();
+    };
+  }
+  if ($('#creatureImageFile')) {
+    $('#creatureImageFile').onchange = async (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      try {
+        const dataUrl = await compressImage(file);
+        updatePreview(dataUrl);
+      } catch (err) {
+        alert('Não foi possível carregar a imagem. Tente outra foto.');
+        console.warn(err);
+      }
+      e.target.value = '';
+    };
+  }
+  if (removeBtn) {
+    removeBtn.onclick = () => updatePreview('');
+  }
+
   $('#creatureForm').onsubmit = e => {
     e.preventDefault();
     const fd = new FormData(e.target);
@@ -2555,7 +2496,7 @@ function openCreatureEditor(id = null) {
       weaknesses: (fd.get('weaknesses') || '').trim(),
       rewards: (fd.get('rewards') || '').trim(),
       notes: (fd.get('notes') || '').trim(),
-      image: (fd.get('image') || '').trim(),
+      image: (document.getElementById('creatureImageData')?.value || currentImageData || '').trim(),
       skills: []
     };
     if (!obj.name) { alert('Informe o nome.'); return; }
