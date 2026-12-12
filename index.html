@@ -13,9 +13,7 @@
   color-scheme: dark;
   --bg: #101219;
   --bg-grad: radial-gradient(ellipse at top, #222638 0, #101219 55%);
-  --bg-secondary: #121621;
   --header-bg: #141722dd;
-  --menu-bg: #1b2030;
   --panel: #1b1f2b;
   --panel-grad: linear-gradient(145deg, #202534, #191d28);
   --panel2: #242a39;
@@ -34,15 +32,8 @@
   --notice-border: #6a593b;
   --notice-text: #f0d7a7;
   --text: #f3f0e8;
-  --title-color: #d7ad62;
   --muted: #a8afbd;
-  --icon-color: #d7ad62;
   --bar-bg: #353b49;
-  --hp-bar: #65c995;
-  --mana-bar: #7eb9ee;
-  --status-bg: #242a39;
-  --status-border: #343b4d;
-  --status-text: #f3f0e8;
   --green: #65c995;
   --red: #e47777;
   --blue: #7eb9ee;
@@ -54,9 +45,7 @@
   color-scheme: dark;
   --bg: #081224;
   --bg-grad: radial-gradient(ellipse at top, #12284d 0, #081224 60%);
-  --bg-secondary: #0a1930;
   --header-bg: #0a172ee6;
-  --menu-bg: #102446;
   --panel: #0f203d;
   --panel-grad: linear-gradient(145deg, #13284b, #0d1c36);
   --panel2: #173059;
@@ -75,15 +64,8 @@
   --notice-border: #2c62a8;
   --notice-text: #cce6ff;
   --text: #ebf4ff;
-  --title-color: #5ec2ff;
   --muted: #98b4d8;
-  --icon-color: #5ec2ff;
   --bar-bg: #1c355e;
-  --hp-bar: #4ade80;
-  --mana-bar: #38bdf8;
-  --status-bg: #173059;
-  --status-border: #234375;
-  --status-text: #ebf4ff;
   --green: #4ade80;
   --red: #f87171;
   --blue: #38bdf8;
@@ -95,9 +77,7 @@
   color-scheme: light;
   --bg: #f2f4f8;
   --bg-grad: radial-gradient(ellipse at top, #ffffff 0, #e8ecf3 65%);
-  --bg-secondary: #e6ebf3;
   --header-bg: #ffffffeb;
-  --menu-bg: #f8fafc;
   --panel: #ffffff;
   --panel-grad: linear-gradient(145deg, #ffffff, #f7f9fc);
   --panel2: #e9eef6;
@@ -116,15 +96,8 @@
   --notice-border: #d97706;
   --notice-text: #78350f;
   --text: #1e293b;
-  --title-color: #8c5a12;
   --muted: #475569;
-  --icon-color: #8c5a12;
   --bar-bg: #cbd5e1;
-  --hp-bar: #16a34a;
-  --mana-bar: #0284c7;
-  --status-bg: #e9eef6;
-  --status-border: #cbd5e1;
-  --status-text: #1e293b;
   --green: #16a34a;
   --red: #dc2626;
   --blue: #0284c7;
@@ -136,9 +109,7 @@
   color-scheme: dark;
   --bg: #000000;
   --bg-grad: linear-gradient(180deg, #070707 0, #000000 100%);
-  --bg-secondary: #080808;
   --header-bg: #050505eb;
-  --menu-bg: #121212;
   --panel: #0c0c0c;
   --panel-grad: linear-gradient(145deg, #111111, #080808);
   --panel2: #181818;
@@ -157,15 +128,8 @@
   --notice-border: #524329;
   --notice-text: #ebd4a7;
   --text: #f5f5f5;
-  --title-color: #e5c17b;
   --muted: #9e9e9e;
-  --icon-color: #e5c17b;
   --bar-bg: #242424;
-  --hp-bar: #4ade80;
-  --mana-bar: #60a5fa;
-  --status-bg: #181818;
-  --status-border: #2a2a2a;
-  --status-text: #f5f5f5;
   --green: #4ade80;
   --red: #f87171;
   --blue: #60a5fa;
@@ -214,7 +178,6 @@ header {
   font-size: 26px;
   letter-spacing: .06em;
   margin: 2px 0;
-  color: var(--title-color, var(--text));
 }
 .subtitle {
   font-size: 11px;
@@ -225,10 +188,6 @@ header {
   align-items: center;
   gap: 6px;
   flex-wrap: wrap;
-  background: var(--menu-bg);
-  padding: 6px 8px;
-  border-radius: 12px;
-  border: 1px solid var(--line);
 }
 .theme-bar span {
   font-size: 11px;
@@ -240,7 +199,7 @@ header {
   padding: 7px 10px;
   font-size: 12px;
   border-radius: 9px;
-  background: var(--menu-bg);
+  background: var(--panel2);
   color: var(--text);
   border: 1px solid var(--line);
   cursor: pointer;
@@ -259,18 +218,14 @@ main {
   padding: 15px;
   box-shadow: var(--shadow);
 }
-.panel.secondary-area {
-  background: var(--bg-secondary);
-}
 h2 {
   font: bold 16px Georgia, serif;
   margin: 0 0 12px;
-  color: var(--title-color, var(--gold));
+  color: var(--gold);
 }
 h3 {
   font-size: 15px;
   margin: 0 0 5px;
-  color: var(--title-color, var(--text));
 }
 .row {
   display: flex;
@@ -322,22 +277,10 @@ input, select, textarea {
   font: inherit;
   min-width: 0;
 }
-select option {
-  background: var(--menu-bg);
-  color: var(--text);
-}
 input[type="checkbox"] {
   width: auto;
   accent-color: var(--gold);
   cursor: pointer;
-}
-input[type="color"] {
-  padding: 2px;
-  height: 38px;
-  min-width: 48px;
-  width: 56px;
-  cursor: pointer;
-  border-radius: 8px;
 }
 textarea {
   min-height: 65px;
@@ -408,7 +351,7 @@ label.check-label {
   border-radius: 6px;
   background: var(--panel2);
   border: 1px solid var(--line);
-  color: var(--icon-color, var(--muted));
+  color: var(--muted);
   font-size: 12px;
   cursor: grab;
   touch-action: none;
@@ -425,9 +368,9 @@ label.check-label {
 .bar > i {
   display: block;
   height: 100%;
-  background: var(--hp-bar, var(--green));
+  background: var(--green);
 }
-.bar.mana > i { background: var(--mana-bar, var(--blue)); }
+.bar.mana > i { background: var(--blue); }
 .stat {
   font-size: 12px;
   color: var(--muted);
@@ -435,24 +378,17 @@ label.check-label {
 .stat b { color: var(--text); }
 .tag {
   display: inline-block;
-  border: 1px solid var(--status-border, var(--line));
-  background: var(--status-bg, var(--panel2));
+  border: 1px solid var(--line);
+  background: var(--panel2);
   border-radius: 99px;
   padding: 3px 8px;
   font-size: 10px;
-  color: var(--status-text, var(--muted));
+  color: var(--muted);
   margin: 2px;
 }
 .tag.effect-tag {
-  border-color: var(--gold);
-  background: var(--status-bg, var(--panel2));
-  color: var(--status-text, var(--text));
-}
-.tag.boss-tag {
-  border-color: var(--gold);
-  background: var(--notice-bg);
-  color: var(--notice-text);
-  font-weight: 700;
+  border-color: var(--gold-shadow);
+  color: var(--text);
 }
 .actions {
   display: grid;
@@ -489,7 +425,7 @@ label.check-label {
   pointer-events: none;
 }
 .dialog {
-  width: min(680px, 100%);
+  width: min(620px, 100%);
   max-height: 92vh;
   overflow: auto;
   background: var(--panel);
@@ -524,7 +460,7 @@ label.check-label {
 .dialog.floating .dialog-header {
   padding: 11px 14px;
   margin-bottom: 0;
-  background: var(--menu-bg, var(--panel2));
+  background: var(--panel2);
   border-bottom: 1px solid var(--line);
   cursor: move;
   touch-action: none;
@@ -564,7 +500,7 @@ label.check-label {
   touch-action: none;
   align-items: center;
   justify-content: center;
-  color: var(--icon-color, var(--gold));
+  color: var(--gold);
   font-size: 13px;
   user-select: none;
   z-index: 5;
@@ -602,51 +538,6 @@ label.check-label {
   border: 1px solid var(--line);
   border-radius: 9px;
 }
-.color-row {
-  display: grid;
-  grid-template-columns: minmax(140px, 1fr) auto minmax(92px, 120px) auto;
-  gap: 8px;
-  align-items: center;
-  padding: 8px 10px;
-  background: var(--unit-bg);
-  border: 1px solid var(--line);
-  border-radius: 10px;
-}
-.color-row .hex-input {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 12px;
-  padding: 7px 8px;
-}
-.bestiary-img {
-  width: 100%;
-  height: 140px;
-  object-fit: cover;
-  border-radius: 10px;
-  border: 1px solid var(--line);
-  background: var(--panel2);
-  display: block;
-}
-.bestiary-placeholder {
-  width: 100%;
-  height: 110px;
-  border-radius: 10px;
-  border: 1px dashed var(--line);
-  background: var(--panel2);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--icon-color, var(--muted));
-  font-size: 12px;
-  font-weight: 700;
-}
-.bestiary-detail-img {
-  width: 100%;
-  max-height: 240px;
-  object-fit: cover;
-  border-radius: 12px;
-  border: 1px solid var(--line);
-  display: block;
-}
 .wide { grid-column: 1 / -1; }
 footer {
   text-align: center;
@@ -656,14 +547,6 @@ footer {
 }
 @media (min-width: 760px) {
   main { grid-template-columns: 1.1fr .9fr; }
-}
-@media (max-width: 600px) {
-  .color-row {
-    grid-template-columns: 1fr auto;
-  }
-  .color-row .color-label {
-    grid-column: 1 / -1;
-  }
 }
 @media (max-width: 480px) {
   .grid3 { grid-template-columns: 1fr 1fr; }
@@ -682,7 +565,7 @@ footer {
       <div class="brand">MUNDO DOS 7</div>
       <div class="subtitle">SIMULADOR DE BATALHA</div>
     </div>
-    <div class="theme-bar" id="topMenuBar">
+    <div class="theme-bar">
       <span>Tema:</span>
       <select id="themeSelect" class="theme-select" aria-label="Selecionar tema">
         <option value="default">Padrão</option>
@@ -690,8 +573,6 @@ footer {
         <option value="light">Branco / Claro</option>
         <option value="black">Preto</option>
       </select>
-      <button type="button" class="secondary small-btn" id="openThemeCustomizerBtn" title="Personalizar cores e criar temas">🎨 Personalizar temas</button>
-      <button type="button" class="small-btn" id="openBestiaryBtn" title="Abrir biblioteca do Bestiário">📖 Bestiário</button>
     </div>
   </div>
 </header>
@@ -725,13 +606,12 @@ footer {
       <div class="row">
         <button id="addHero">+ Personagem</button>
         <button class="secondary" id="addMonster">+ Monstro</button>
-        <button class="secondary" id="addFromBestiaryBtn">+ Do Bestiário</button>
       </div>
     </div>
     <div class="cards" id="units" style="margin-top:10px"></div>
   </section>
 
-  <section class="panel wide secondary-area" id="inventoryPanel">
+  <section class="panel wide" id="inventoryPanel">
     <div class="row between">
       <div><h2 style="margin-bottom:3px">Inventários</h2><div class="tiny">Itens individuais, equipamentos e baú compartilhado.</div></div>
       <button class="secondary" id="openChestBtn">Baú do grupo</button>
@@ -754,7 +634,7 @@ footer {
     <p class="small muted" id="actionHint">Escolha o participante ativo e uma ação.</p>
   </section>
 
-  <section class="panel secondary-area">
+  <section class="panel">
     <h2>Resumo rápido</h2>
     <div id="summary" class="small muted">Nenhum participante cadastrado.</div>
     <div class="row" style="margin-top:12px">
@@ -771,7 +651,7 @@ footer {
     <div class="log" id="log"><p>A batalha ainda não começou.</p></div>
   </section>
 
-  <section class="panel wide secondary-area">
+  <section class="panel wide">
     <h2>Configurações de recuperação</h2>
     <div class="grid2">
       <label>Recuperação padrão de HP<input id="healAmount" type="number" min="0" value="10"></label>
@@ -803,194 +683,6 @@ footer {
 <script>
 const $ = s => document.querySelector(s);
 
-// ==========================================
-// ATUALIZAÇÃO 1 — PERSONALIZADOR COMPLETO DE TEMAS
-// ==========================================
-const PRESET_THEMES = {
-  default: {
-    id: 'default',
-    name: 'Padrão',
-    builtin: true,
-    scheme: 'dark',
-    colors: {
-      '--bg': '#101219',
-      '--bg-secondary': '#121621',
-      '--panel': '#1b1f2b',
-      '--panel2': '#242a39',
-      '--unit-bg': '#151a25',
-      '--input-bg': '#111520',
-      '--header-bg': '#141722',
-      '--menu-bg': '#1b2030',
-      '--modal-backdrop': '#000000',
-      '--btn-bg': '#4a3a25',
-      '--btn-border': '#6b5738',
-      '--btn-text': '#fff4df',
-      '--text': '#f3f0e8',
-      '--muted': '#a8afbd',
-      '--title-color': '#d7ad62',
-      '--line': '#343b4d',
-      '--gold': '#d7ad62',
-      '--icon-color': '#d7ad62',
-      '--hp-bar': '#65c995',
-      '--mana-bar': '#7eb9ee',
-      '--bar-bg': '#353b49',
-      '--status-bg': '#242a39',
-      '--status-border': '#343b4d',
-      '--status-text': '#f3f0e8',
-      '--danger-bg': '#48272b',
-      '--danger-border': '#784047',
-      '--danger-text': '#ffdce0',
-      '--notice-bg': '#30291e',
-      '--notice-border': '#6a593b',
-      '--notice-text': '#f0d7a7'
-    }
-  },
-  blue: {
-    id: 'blue',
-    name: 'Azul',
-    builtin: true,
-    scheme: 'dark',
-    colors: {
-      '--bg': '#081224',
-      '--bg-secondary': '#0a1930',
-      '--panel': '#0f203d',
-      '--panel2': '#173059',
-      '--unit-bg': '#0b182e',
-      '--input-bg': '#071020',
-      '--header-bg': '#0a172e',
-      '--menu-bg': '#102446',
-      '--modal-backdrop': '#030a18',
-      '--btn-bg': '#184e8a',
-      '--btn-border': '#3b82d6',
-      '--btn-text': '#eef7ff',
-      '--text': '#ebf4ff',
-      '--muted': '#98b4d8',
-      '--title-color': '#5ec2ff',
-      '--line': '#234375',
-      '--gold': '#5ec2ff',
-      '--icon-color': '#5ec2ff',
-      '--hp-bar': '#4ade80',
-      '--mana-bar': '#38bdf8',
-      '--bar-bg': '#1c355e',
-      '--status-bg': '#173059',
-      '--status-border': '#234375',
-      '--status-text': '#ebf4ff',
-      '--danger-bg': '#4d1f2d',
-      '--danger-border': '#8c3850',
-      '--danger-text': '#ffdce5',
-      '--notice-bg': '#102a4f',
-      '--notice-border': '#2c62a8',
-      '--notice-text': '#cce6ff'
-    }
-  },
-  light: {
-    id: 'light',
-    name: 'Branco / Claro',
-    builtin: true,
-    scheme: 'light',
-    colors: {
-      '--bg': '#f2f4f8',
-      '--bg-secondary': '#e6ebf3',
-      '--panel': '#ffffff',
-      '--panel2': '#e9eef6',
-      '--unit-bg': '#f8fafd',
-      '--input-bg': '#ffffff',
-      '--header-bg': '#ffffff',
-      '--menu-bg': '#f8fafc',
-      '--modal-backdrop': '#0f172a',
-      '--btn-bg': '#8c5a12',
-      '--btn-border': '#70460b',
-      '--btn-text': '#ffffff',
-      '--text': '#1e293b',
-      '--muted': '#475569',
-      '--title-color': '#8c5a12',
-      '--line': '#cbd5e1',
-      '--gold': '#8c5a12',
-      '--icon-color': '#8c5a12',
-      '--hp-bar': '#16a34a',
-      '--mana-bar': '#0284c7',
-      '--bar-bg': '#cbd5e1',
-      '--status-bg': '#e9eef6',
-      '--status-border': '#cbd5e1',
-      '--status-text': '#1e293b',
-      '--danger-bg': '#fee2e2',
-      '--danger-border': '#ef4444',
-      '--danger-text': '#991b1b',
-      '--notice-bg': '#fef3c7',
-      '--notice-border': '#d97706',
-      '--notice-text': '#78350f'
-    }
-  },
-  black: {
-    id: 'black',
-    name: 'Preto',
-    builtin: true,
-    scheme: 'dark',
-    colors: {
-      '--bg': '#000000',
-      '--bg-secondary': '#080808',
-      '--panel': '#0c0c0c',
-      '--panel2': '#181818',
-      '--unit-bg': '#090909',
-      '--input-bg': '#030303',
-      '--header-bg': '#050505',
-      '--menu-bg': '#121212',
-      '--modal-backdrop': '#000000',
-      '--btn-bg': '#262118',
-      '--btn-border': '#6e5936',
-      '--btn-text': '#fff7e6',
-      '--text': '#f5f5f5',
-      '--muted': '#9e9e9e',
-      '--title-color': '#e5c17b',
-      '--line': '#2a2a2a',
-      '--gold': '#e5c17b',
-      '--icon-color': '#e5c17b',
-      '--hp-bar': '#4ade80',
-      '--mana-bar': '#60a5fa',
-      '--bar-bg': '#242424',
-      '--status-bg': '#181818',
-      '--status-border': '#2a2a2a',
-      '--status-text': '#f5f5f5',
-      '--danger-bg': '#2e1114',
-      '--danger-border': '#6e262d',
-      '--danger-text': '#ffd6da',
-      '--notice-bg': '#17140e',
-      '--notice-border': '#524329',
-      '--notice-text': '#ebd4a7'
-    }
-  }
-};
-
-const COLOR_FIELDS = [
-  ['--bg', 'Fundo principal do site'],
-  ['--bg-secondary', 'Fundo das áreas secundárias'],
-  ['--panel', 'Fundo dos cartões e painéis'],
-  ['--panel2', 'Fundo dos painéis secundários / superfícies'],
-  ['--unit-bg', 'Fundo interno de cartões e itens'],
-  ['--menu-bg', 'Fundo dos menus e barras'],
-  ['--modal-backdrop', 'Fundo das janelas e modais (sobreposição)'],
-  ['--input-bg', 'Fundo de campos e entradas'],
-  ['--btn-bg', 'Cor dos botões'],
-  ['--btn-border', 'Cor da borda dos botões'],
-  ['--btn-text', 'Cor do texto dos botões'],
-  ['--text', 'Cor dos textos principais'],
-  ['--muted', 'Cor dos textos secundários'],
-  ['--title-color', 'Cor dos títulos'],
-  ['--line', 'Cor das bordas'],
-  ['--gold', 'Cor dos destaques'],
-  ['--icon-color', 'Cor dos ícones'],
-  ['--hp-bar', 'Cor das barras de HP'],
-  ['--mana-bar', 'Cor das barras de Mana'],
-  ['--bar-bg', 'Fundo das barras de recurso'],
-  ['--status-bg', 'Fundo dos indicadores e elementos de status'],
-  ['--status-text', 'Texto dos indicadores e elementos de status'],
-  ['--status-border', 'Borda dos indicadores e elementos de status'],
-  ['--danger-bg', 'Fundo de alerta / perigo'],
-  ['--danger-text', 'Texto de alerta / perigo'],
-  ['--notice-bg', 'Fundo de avisos'],
-  ['--notice-text', 'Texto de avisos']
-];
-
 const THEME_COLORS = {
   default: '#171923',
   blue: '#0a172e',
@@ -998,1005 +690,19 @@ const THEME_COLORS = {
   black: '#000000'
 };
 
-function normalizeHex(val, fallback = '#101219') {
-  if (typeof val !== 'string') return fallback;
-  let s = val.trim();
-  if (!s.startsWith('#')) s = '#' + s;
-  if (/^#[0-9a-fA-F]{3}$/.test(s)) {
-    return '#' + s[1] + s[1] + s[2] + s[2] + s[3] + s[3];
-  }
-  if (/^#[0-9a-fA-F]{6}$/.test(s)) {
-    return s.toLowerCase();
-  }
-  if (/^#[0-9a-fA-F]{8}$/.test(s)) {
-    return s.slice(0, 7).toLowerCase();
-  }
-  return fallback;
-}
-
-function hexToRgb(hex) {
-  const h = normalizeHex(hex, '#000000').slice(1);
-  return {
-    r: parseInt(h.slice(0, 2), 16),
-    g: parseInt(h.slice(2, 4), 16),
-    b: parseInt(h.slice(4, 6), 16)
-  };
-}
-
-function isLightColor(hex) {
-  const { r, g, b } = hexToRgb(hex);
-  const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
-  return lum > 0.62;
-}
-
-function loadCustomThemes() {
-  try {
-    const raw = JSON.parse(localStorage.getItem('m7customThemes') || '[]');
-    return Array.isArray(raw) ? raw : [];
-  } catch (e) {
-    return [];
-  }
-}
-
-let customThemes = loadCustomThemes();
-let activeThemeId = localStorage.getItem('m7theme') || 'default';
-let draftThemeOverride = null; // Pré-visualização em tempo real antes de salvar
-
-function saveCustomThemes() {
-  try {
-    localStorage.setItem('m7customThemes', JSON.stringify(customThemes));
-  } catch (e) {}
-}
-
-function getAllThemes() {
-  const builtins = Object.values(PRESET_THEMES);
-  const customs = (customThemes || []).filter(t => t && t.id && !PRESET_THEMES[t.id]);
-  return [...builtins, ...customs];
-}
-
-function getThemeById(id) {
-  if (PRESET_THEMES[id]) {
-    const base = PRESET_THEMES[id];
-    const customOverride = (customThemes || []).find(t => t.id === id);
-    if (customOverride && customOverride.colors) {
-      return {
-        ...base,
-        name: customOverride.name || base.name,
-        colors: { ...base.colors, ...customOverride.colors }
-      };
-    }
-    return base;
-  }
-  const found = (customThemes || []).find(t => t.id === id);
-  return found || PRESET_THEMES.default;
-}
-
-function clearCustomCssOverrides() {
-  const root = document.documentElement.style;
-  COLOR_FIELDS.forEach(([prop]) => root.removeProperty(prop));
-  root.removeProperty('--bg-grad');
-  root.removeProperty('--panel-grad');
-  root.removeProperty('--header-bg');
-  root.removeProperty('--gold-shadow');
-  root.removeProperty('--shadow');
-  root.removeProperty('--modal-backdrop');
-}
-
-function applyColorsMap(colors, schemeOverride = null) {
-  const merged = { ...PRESET_THEMES.default.colors, ...(colors || {}) };
-  const root = document.documentElement.style;
-
-  COLOR_FIELDS.forEach(([prop]) => {
-    const hex = normalizeHex(merged[prop], PRESET_THEMES.default.colors[prop] || '#101219');
-    merged[prop] = hex;
-    root.setProperty(prop, hex);
-  });
-
-  const bgRgb = hexToRgb(merged['--bg']);
-  const secRgb = hexToRgb(merged['--bg-secondary']);
-  const panelRgb = hexToRgb(merged['--panel']);
-  const panel2Rgb = hexToRgb(merged['--panel2']);
-  const hdrRgb = hexToRgb(merged['--header-bg']);
-  const goldRgb = hexToRgb(merged['--gold']);
-  const modalRgb = hexToRgb(merged['--modal-backdrop']);
-
-  const lightMode = schemeOverride ? schemeOverride === 'light' : isLightColor(merged['--bg']);
-  document.documentElement.style.colorScheme = lightMode ? 'light' : 'dark';
-
-  if (lightMode) {
-    root.setProperty('--bg-grad', `radial-gradient(ellipse at top, rgba(${panelRgb.r},${panelRgb.g},${panelRgb.b},0.95) 0, rgba(${secRgb.r},${secRgb.g},${secRgb.b},0.95) 65%)`);
-    root.setProperty('--panel-grad', `linear-gradient(145deg, rgba(${panelRgb.r},${panelRgb.g},${panelRgb.b},1), rgba(${panel2Rgb.r},${panel2Rgb.g},${panel2Rgb.b},0.85))`);
-    root.setProperty('--shadow', '0 6px 20px rgba(15, 23, 42, 0.08)');
-    root.setProperty('--modal-backdrop', `rgba(${modalRgb.r}, ${modalRgb.g}, ${modalRgb.b}, 0.48)`);
-  } else {
-    root.setProperty('--bg-grad', `radial-gradient(ellipse at top, rgba(${panel2Rgb.r},${panel2Rgb.g},${panel2Rgb.b},0.75) 0, rgba(${bgRgb.r},${bgRgb.g},${bgRgb.b},1) 60%)`);
-    root.setProperty('--panel-grad', `linear-gradient(145deg, rgba(${panel2Rgb.r},${panel2Rgb.g},${panel2Rgb.b},0.65), rgba(${panelRgb.r},${panelRgb.g},${panelRgb.b},0.98))`);
-    root.setProperty('--shadow', '0 8px 24px rgba(0, 0, 0, 0.35)');
-    root.setProperty('--modal-backdrop', `rgba(${modalRgb.r}, ${modalRgb.g}, ${modalRgb.b}, 0.72)`);
-  }
-
-  root.setProperty('--header-bg', `rgba(${hdrRgb.r}, ${hdrRgb.g}, ${hdrRgb.b}, 0.92)`);
-  root.setProperty('--gold-shadow', `rgba(${goldRgb.r}, ${goldRgb.g}, ${goldRgb.b}, 0.28)`);
-
+function applyTheme(theme) {
+  const valid = ['default', 'blue', 'light', 'black'].includes(theme) ? theme : 'default';
+  document.documentElement.setAttribute('data-theme', valid);
   const meta = $('#metaThemeColor');
-  if (meta) meta.setAttribute('content', merged['--header-bg'] || merged['--bg']);
-}
-
-function syncThemeSelectOptions() {
+  if (meta) meta.setAttribute('content', THEME_COLORS[valid]);
   const sel = $('#themeSelect');
-  if (!sel) return;
-  const all = getAllThemes();
-  sel.innerHTML = all.map(t => `<option value="${esc(t.id)}">${esc(t.name)}${t.builtin ? '' : ' (Personalizado)'}</option>`).join('');
-  if (all.some(t => t.id === activeThemeId)) {
-    sel.value = activeThemeId;
-  } else {
-    activeThemeId = 'default';
-    sel.value = 'default';
-  }
+  if (sel && sel.value !== valid) sel.value = valid;
+  try { localStorage.setItem('m7theme', valid); } catch (e) {}
 }
 
-function applyTheme(theme, options = {}) {
-  const { keepDraft = false, persist = true } = options;
-  if (!keepDraft) draftThemeOverride = null;
+applyTheme(localStorage.getItem('m7theme') || 'default');
+$('#themeSelect').onchange = e => applyTheme(e.target.value);
 
-  const allIds = getAllThemes().map(t => t.id);
-  const valid = allIds.includes(theme) ? theme : 'default';
-  activeThemeId = valid;
-
-  const dataThemeAttr = PRESET_THEMES[valid] ? valid : (isLightColor(getThemeById(valid).colors['--bg']) ? 'light' : 'default');
-  document.documentElement.setAttribute('data-theme', dataThemeAttr);
-
-  clearCustomCssOverrides();
-  const themeObj = getThemeById(valid);
-  const colorsToApply = draftThemeOverride
-    ? { ...themeObj.colors, ...draftThemeOverride }
-    : themeObj.colors;
-
-  if (!PRESET_THEMES[valid] || draftThemeOverride || (customThemes || []).some(c => c.id === valid)) {
-    applyColorsMap(colorsToApply, themeObj.scheme || null);
-  } else {
-    const meta = $('#metaThemeColor');
-    if (meta) meta.setAttribute('content', THEME_COLORS[valid] || '#171923');
-  }
-
-  syncThemeSelectOptions();
-  if (persist) {
-    try { localStorage.setItem('m7theme', valid); } catch (e) {}
-  }
-}
-
-function openThemeCustomizer(editId = null, createNew = false) {
-  const allThemes = getAllThemes();
-  const baseTargetId = editId || activeThemeId || 'default';
-  const sourceTheme = getThemeById(baseTargetId);
-  let workingColors = draftThemeOverride
-    ? { ...sourceTheme.colors, ...draftThemeOverride }
-    : { ...sourceTheme.colors };
-  let workingName = createNew
-    ? `${sourceTheme.name} (Cópia)`
-    : sourceTheme.name;
-  let targetThemeId = createNew ? '' : sourceTheme.id;
-
-  const previewNow = () => {
-    draftThemeOverride = { ...workingColors };
-    const root = document.documentElement.style;
-    COLOR_FIELDS.forEach(([prop]) => {
-      const hex = normalizeHex(workingColors[prop], '#101219');
-      workingColors[prop] = hex;
-      root.setProperty(prop, hex);
-    });
-    const bgRgb = hexToRgb(workingColors['--bg']);
-    const secRgb = hexToRgb(workingColors['--bg-secondary']);
-    const panelRgb = hexToRgb(workingColors['--panel']);
-    const panel2Rgb = hexToRgb(workingColors['--panel2']);
-    const hdrRgb = hexToRgb(workingColors['--header-bg']);
-    const goldRgb = hexToRgb(workingColors['--gold']);
-    const modalRgb = hexToRgb(workingColors['--modal-backdrop']);
-    const lightMode = isLightColor(workingColors['--bg']);
-    document.documentElement.style.colorScheme = lightMode ? 'light' : 'dark';
-    if (lightMode) {
-      root.setProperty('--bg-grad', `radial-gradient(ellipse at top, rgba(${panelRgb.r},${panelRgb.g},${panelRgb.b},0.95) 0, rgba(${secRgb.r},${secRgb.g},${secRgb.b},0.95) 65%)`);
-      root.setProperty('--panel-grad', `linear-gradient(145deg, rgba(${panelRgb.r},${panelRgb.g},${panelRgb.b},1), rgba(${panel2Rgb.r},${panel2Rgb.g},${panel2Rgb.b},0.85))`);
-      root.setProperty('--modal-backdrop', `rgba(${modalRgb.r}, ${modalRgb.g}, ${modalRgb.b}, 0.48)`);
-    } else {
-      root.setProperty('--bg-grad', `radial-gradient(ellipse at top, rgba(${panel2Rgb.r},${panel2Rgb.g},${panel2Rgb.b},0.75) 0, rgba(${bgRgb.r},${bgRgb.g},${bgRgb.b},1) 60%)`);
-      root.setProperty('--panel-grad', `linear-gradient(145deg, rgba(${panel2Rgb.r},${panel2Rgb.g},${panel2Rgb.b},0.65), rgba(${panelRgb.r},${panelRgb.g},${panelRgb.b},0.98))`);
-      root.setProperty('--modal-backdrop', `rgba(${modalRgb.r}, ${modalRgb.g}, ${modalRgb.b}, 0.72)`);
-    }
-    root.setProperty('--header-bg', `rgba(${hdrRgb.r}, ${hdrRgb.g}, ${hdrRgb.b}, 0.92)`);
-    root.setProperty('--gold-shadow', `rgba(${goldRgb.r}, ${goldRgb.g}, ${goldRgb.b}, 0.28)`);
-  };
-
-  const rowsHtml = COLOR_FIELDS.map(([prop, labelText]) => {
-    const val = normalizeHex(workingColors[prop], '#101219');
-    return `
-      <div class="color-row" data-prop="${prop}">
-        <span class="color-label"><b>${esc(labelText)}</b> <span class="tiny">(${prop})</span></span>
-        <input type="color" class="color-picker" value="${val}" aria-label="${esc(labelText)}">
-        <input type="text" class="hex-input" value="${val}" maxlength="9" aria-label="Código HEX de ${esc(labelText)}">
-        <button type="button" class="secondary small-btn reset-one-color" title="Restaurar cor original deste campo">↺</button>
-      </div>
-    `;
-  }).join('');
-
-  const canDelete = !PRESET_THEMES[targetThemeId] && customThemes.some(t => t.id === targetThemeId);
-
-  modal('Personalizador de Temas', `
-    <div class="formstack">
-      <div class="notice">
-        As alterações aparecem <b>ao vivo</b> em todas as telas e modais. Clique em <b>Salvar tema</b> para gravar permanentemente no navegador.
-      </div>
-
-      <div class="grid2">
-        <label>Tema base / salvo para editar
-          <select id="customizerBaseSelect">
-            ${allThemes.map(t => `<option value="${esc(t.id)}" ${t.id === baseTargetId ? 'selected' : ''}>${esc(t.name)}${t.builtin ? ' (Padrão do site)' : ' (Salvo)'}</option>`).join('')}
-          </select>
-        </label>
-        <label>Nome do tema
-          <input id="customThemeName" maxlength="50" value="${esc(workingName)}" placeholder="Ex.: Noite Carmesim">
-        </label>
-      </div>
-
-      <div class="row">
-        <button type="button" class="small-btn" id="saveCurrentThemeBtn">💾 Salvar tema</button>
-        <button type="button" class="secondary small-btn" id="saveAsNewThemeBtn">➕ Salvar como novo</button>
-        <button type="button" class="secondary small-btn" id="duplicateThemeBtn">📋 Duplicar</button>
-        <button type="button" class="secondary small-btn" id="restoreOriginalThemeBtn">♻️ Restaurar originais</button>
-        ${canDelete ? '<button type="button" class="danger small-btn" id="deleteCustomThemeBtn">🗑️ Excluir tema</button>' : ''}
-      </div>
-
-      <div class="formstack" id="colorFieldsContainer">
-        ${rowsHtml}
-      </div>
-
-      <div class="row" style="margin-top:6px">
-        <button type="button" id="confirmAndCloseThemeBtn">Concluir e manter salvo</button>
-        <button type="button" class="secondary" id="discardPreviewBtn">Cancelar prévia</button>
-      </div>
-    </div>
-  `);
-
-  document.querySelectorAll('.color-row').forEach(row => {
-    const prop = row.dataset.prop;
-    const picker = row.querySelector('.color-picker');
-    const hexIn = row.querySelector('.hex-input');
-    const resetOne = row.querySelector('.reset-one-color');
-
-    picker.oninput = () => {
-      const hex = normalizeHex(picker.value, workingColors[prop]);
-      workingColors[prop] = hex;
-      hexIn.value = hex;
-      previewNow();
-    };
-
-    hexIn.oninput = () => {
-      const raw = hexIn.value.trim();
-      const cand = raw.startsWith('#') ? raw : '#' + raw;
-      if (/^#[0-9a-fA-F]{6}$/.test(cand) || /^#[0-9a-fA-F]{3}$/.test(cand)) {
-        const hex = normalizeHex(cand, workingColors[prop]);
-        workingColors[prop] = hex;
-        picker.value = hex;
-        previewNow();
-      }
-    };
-
-    hexIn.onchange = () => {
-      const hex = normalizeHex(hexIn.value, workingColors[prop]);
-      workingColors[prop] = hex;
-      hexIn.value = hex;
-      picker.value = hex;
-      previewNow();
-    };
-
-    resetOne.onclick = () => {
-      const orig = (PRESET_THEMES[targetThemeId] && PRESET_THEMES[targetThemeId].colors[prop])
-        || PRESET_THEMES.default.colors[prop];
-      workingColors[prop] = orig;
-      picker.value = orig;
-      hexIn.value = orig;
-      previewNow();
-    };
-  });
-
-  $('#customizerBaseSelect').onchange = e => {
-    draftThemeOverride = null;
-    applyTheme(e.target.value, { persist: true });
-    openThemeCustomizer(e.target.value, false);
-  };
-
-  const persistTheme = (asNew = false) => {
-    const chosenName = ($('#customThemeName').value || '').trim() || 'Tema Personalizado';
-    const cleanColors = {};
-    COLOR_FIELDS.forEach(([prop]) => {
-      cleanColors[prop] = normalizeHex(workingColors[prop], PRESET_THEMES.default.colors[prop]);
-    });
-
-    if (asNew || !targetThemeId) {
-      const newId = 'custom-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6);
-      customThemes.push({
-        id: newId,
-        name: chosenName,
-        builtin: false,
-        scheme: isLightColor(cleanColors['--bg']) ? 'light' : 'dark',
-        colors: cleanColors
-      });
-      saveCustomThemes();
-      draftThemeOverride = null;
-      applyTheme(newId, { persist: true });
-      alert(`Tema "${chosenName}" salvo!`);
-      openThemeCustomizer(newId, false);
-      return;
-    }
-
-    if (PRESET_THEMES[targetThemeId]) {
-      // Se o usuário editou um tema predefinido, salva como um novo tema personalizado para preservar os originais intocados
-      const newId = 'custom-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6);
-      const finalName = chosenName === PRESET_THEMES[targetThemeId].name ? `${chosenName} (Editado)` : chosenName;
-      customThemes.push({
-        id: newId,
-        name: finalName,
-        builtin: false,
-        scheme: isLightColor(cleanColors['--bg']) ? 'light' : 'dark',
-        colors: cleanColors
-      });
-      saveCustomThemes();
-      draftThemeOverride = null;
-      applyTheme(newId, { persist: true });
-      alert(`Tema personalizado "${finalName}" criado e salvo!`);
-      openThemeCustomizer(newId, false);
-    } else {
-      const idx = customThemes.findIndex(t => t.id === targetThemeId);
-      if (idx !== -1) {
-        customThemes[idx] = {
-          ...customThemes[idx],
-          name: chosenName,
-          scheme: isLightColor(cleanColors['--bg']) ? 'light' : 'dark',
-          colors: cleanColors
-        };
-        saveCustomThemes();
-      }
-      draftThemeOverride = null;
-      applyTheme(targetThemeId, { persist: true });
-      alert(`Tema "${chosenName}" atualizado e salvo!`);
-      openThemeCustomizer(targetThemeId, false);
-    }
-  };
-
-  $('#saveCurrentThemeBtn').onclick = () => persistTheme(false);
-  $('#saveAsNewThemeBtn').onclick = () => persistTheme(true);
-  $('#duplicateThemeBtn').onclick = () => {
-    $('#customThemeName').value = `${($('#customThemeName').value || 'Tema').trim()} (Cópia)`;
-    persistTheme(true);
-  };
-
-  $('#restoreOriginalThemeBtn').onclick = () => {
-    if (!confirm('Restaurar todas as cores deste tema para os valores originais?')) return;
-    draftThemeOverride = null;
-    if (PRESET_THEMES[targetThemeId]) {
-      workingColors = { ...PRESET_THEMES[targetThemeId].colors };
-      applyTheme(targetThemeId, { persist: true });
-    } else {
-      workingColors = { ...PRESET_THEMES.default.colors };
-      applyColorsMap(workingColors);
-    }
-    openThemeCustomizer(targetThemeId, false);
-  };
-
-  const delBtn = $('#deleteCustomThemeBtn');
-  if (delBtn) {
-    delBtn.onclick = () => {
-      if (!confirm('Excluir este tema personalizado?')) return;
-      customThemes = customThemes.filter(t => t.id !== targetThemeId);
-      saveCustomThemes();
-      draftThemeOverride = null;
-      applyTheme('default', { persist: true });
-      openThemeCustomizer('default', false);
-    };
-  }
-
-  $('#confirmAndCloseThemeBtn').onclick = () => {
-    if (draftThemeOverride) {
-      persistTheme(false);
-    } else {
-      close();
-    }
-  };
-
-  $('#discardPreviewBtn').onclick = () => {
-    draftThemeOverride = null;
-    applyTheme(activeThemeId, { persist: true });
-    close();
-  };
-}
-
-// ==========================================
-// ATUALIZAÇÃO 2 — BESTIÁRIO PERMANENTE
-// ==========================================
-const BESTIARY_CATEGORIES = ['Animais', 'Monstros', 'Criaturas sobrenaturais', 'NPCs'];
-
-function loadBestiary() {
-  try {
-    const raw = JSON.parse(localStorage.getItem('m7bestiary') || '[]');
-    return Array.isArray(raw) ? raw : [];
-  } catch (e) {
-    return [];
-  }
-}
-
-let bestiary = loadBestiary();
-let bestiaryFilters = {
-  search: '',
-  category: 'ALL',
-  level: '',
-  bossOnly: false
-};
-
-function saveBestiary() {
-  try {
-    localStorage.setItem('m7bestiary', JSON.stringify(bestiary));
-  } catch (e) {
-    alert('Não foi possível salvar no armazenamento local (verifique o espaço disponível, por exemplo para imagens grandes).');
-  }
-}
-
-function normalizeBestiaryCreature(raw = {}) {
-  const maxHp = Math.max(1, Number(raw.maxHp) || 60);
-  const hp = Math.max(0, Math.min(maxHp, Number(raw.hp ?? maxHp) || 0));
-  const maxMana = Math.max(0, Number(raw.maxMana) || 0);
-  const mana = Math.max(0, Math.min(maxMana, Number(raw.mana ?? maxMana) || 0));
-  const category = BESTIARY_CATEGORIES.includes(raw.category) ? raw.category : 'Monstros';
-  const skills = Array.isArray(raw.skills) ? raw.skills.map(s => ({
-    name: String(s.name || '').trim(),
-    description: String(s.description || '').trim(),
-    type: s.useMagic && !s.useStr ? 'magic' : 'physical',
-    power: Number(s.power) || 0,
-    cost: Math.max(0, Number(s.cost) || 0),
-    cooldown: Math.max(0, Number(s.cooldown) || 0),
-    useStr: typeof s.useStr === 'boolean' ? s.useStr : true,
-    useMagic: typeof s.useMagic === 'boolean' ? s.useMagic : false,
-    bonus: true,
-    cooldownLeft: 0
-  })).filter(s => s.name) : [];
-
-  const rewards = raw.rewards && typeof raw.rewards === 'object' ? {
-    xp: String(raw.rewards.xp || '').trim(),
-    gold: String(raw.rewards.gold || '').trim(),
-    materials: String(raw.rewards.materials || '').trim(),
-    equipment: String(raw.rewards.equipment || '').trim(),
-    items: String(raw.rewards.items || '').trim()
-  } : { xp: '', gold: '', materials: '', equipment: '', items: '' };
-
-  return {
-    id: raw.id || ('beast-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7)),
-    name: String(raw.name || '').trim(),
-    image: typeof raw.image === 'string' ? raw.image : '',
-    category,
-    isBoss: !!raw.isBoss,
-    description: String(raw.description || '').trim(),
-    history: String(raw.history || '').trim(),
-    level: Math.max(1, Number(raw.level) || 1),
-    hp,
-    maxHp,
-    mana,
-    maxMana,
-    str: Number(raw.str) || 0,
-    magic: Number(raw.magic) || 0,
-    def: Number(raw.def) || 0,
-    skills,
-    resistances: String(raw.resistances || '').trim(),
-    weaknesses: String(raw.weaknesses || '').trim(),
-    rewards
-  };
-}
-
-bestiary = bestiary.map(normalizeBestiaryCreature);
-
-function creatureToBattleUnit(creature) {
-  const c = normalizeBestiaryCreature(creature);
-  const kind = c.category === 'NPCs' ? 'Personagem' : 'Monstro';
-  const clonedSkills = (c.skills || []).map(s => ({
-    ...s,
-    cooldownLeft: 0
-  }));
-  const unit = {
-    name: c.isBoss ? `${c.name} [Chefe]` : c.name,
-    kind,
-    race: c.category,
-    className: c.isBoss ? 'Chefe' : c.category,
-    level: c.level,
-    hp: c.hp,
-    maxHp: c.maxHp,
-    mana: c.mana,
-    maxMana: c.maxMana,
-    str: c.str,
-    magic: c.magic,
-    def: c.def,
-    baseStats: {
-      maxHp: c.maxHp,
-      maxMana: c.maxMana,
-      str: c.str,
-      magic: c.magic,
-      def: c.def
-    },
-    effects: [],
-    skills: clonedSkills,
-    inventory: [],
-    equipment: { weapon: null, armor: null, accessory1: null, accessory2: null },
-    bestiarySourceId: c.id
-  };
-  clamp(unit);
-  return unit;
-}
-
-function addCreatureToBattle(creatureId) {
-  const found = bestiary.find(x => x.id === creatureId);
-  if (!found) {
-    alert('Criatura não encontrada no Bestiário.');
-    return;
-  }
-  pushUndoSnapshot(`Adicionar ${found.name} à batalha`);
-  const unit = creatureToBattleUnit(found);
-  state.units.push(unit);
-  if (state.units.length === 1) state.active = 0;
-  addLog(`${esc(unit.name)} (${esc(found.category)}, Nv. ${found.level}) entrou na batalha a partir do Bestiário.`);
-  save();
-}
-
-function getFilteredBestiary() {
-  return bestiary.filter(c => {
-    if (bestiaryFilters.search.trim()) {
-      const q = bestiaryFilters.search.trim().toLowerCase();
-      if (!c.name.toLowerCase().includes(q) && !c.category.toLowerCase().includes(q)) return false;
-    }
-    if (bestiaryFilters.category && bestiaryFilters.category !== 'ALL') {
-      if (c.category !== bestiaryFilters.category) return false;
-    }
-    if (bestiaryFilters.level !== '' && bestiaryFilters.level !== null) {
-      const lv = Number(bestiaryFilters.level);
-      if (Number.isFinite(lv) && lv > 0 && Number(c.level) !== lv) return false;
-    }
-    if (bestiaryFilters.bossOnly && !c.isBoss) {
-      return false;
-    }
-    return true;
-  });
-}
-
-function openBestiary(selectForBattleOnly = false) {
-  const list = getFilteredBestiary();
-
-  const cardsHtml = list.length ? list.map(c => {
-    const imgBlock = c.image
-      ? `<img src="${c.image}" alt="${esc(c.name)}" class="bestiary-img">`
-      : `<div class="bestiary-placeholder">Sem ilustração</div>`;
-
-    return `
-      <div class="unit">
-        ${imgBlock}
-        <div class="row between" style="margin-top:8px">
-          <h3 style="margin:0">${esc(c.name)}</h3>
-          <span class="tag">Nv. ${c.level}</span>
-        </div>
-        <div style="margin:4px 0">
-          <span class="tag">${esc(c.category)}</span>
-          ${c.isBoss ? '<span class="tag boss-tag">★ Chefe</span>' : ''}
-        </div>
-        <div class="stat" style="margin-top:4px">
-          HP <b>${c.hp}/${c.maxHp}</b> · Mana <b>${c.mana}/${c.maxMana}</b>
-        </div>
-        <div class="grid3" style="margin-top:4px">
-          <div class="stat">Força <b>${c.str}</b></div>
-          <div class="stat">Magia <b>${c.magic}</b></div>
-          <div class="stat">Defesa <b>${c.def}</b></div>
-        </div>
-        <div class="row" style="margin-top:9px">
-          <button type="button" class="small-btn" data-beast-add="${c.id}">⚔️ Adicionar à batalha</button>
-          <button type="button" class="secondary small-btn" data-beast-view="${c.id}">Ver ficha</button>
-          <button type="button" class="secondary small-btn" data-beast-edit="${c.id}">Editar</button>
-          <button type="button" class="danger small-btn" data-beast-del="${c.id}">Excluir</button>
-        </div>
-      </div>
-    `;
-  }).join('') : `<p class="small muted">Nenhuma criatura encontrada com os filtros atuais (${bestiary.length} cadastrada(s) no total).</p>`;
-
-  modal(selectForBattleOnly ? 'Adicionar do Bestiário à batalha' : 'Bestiário — Biblioteca Permanente', `
-    <div class="formstack">
-      <div class="row between">
-        <span class="small muted">Total de criaturas salvas: <b>${bestiary.length}</b></span>
-        <button type="button" class="small-btn" id="newBeastBtn">+ Cadastrar criatura</button>
-      </div>
-
-      <div class="grid2">
-        <label>Pesquisar por nome
-          <input id="beastSearchInput" type="search" value="${esc(bestiaryFilters.search)}" placeholder="Ex.: Dragão das Sombras">
-        </label>
-        <label>Categoria
-          <select id="beastCategoryFilter">
-            <option value="ALL" ${bestiaryFilters.category === 'ALL' ? 'selected' : ''}>Todas as categorias</option>
-            ${BESTIARY_CATEGORIES.map(cat => `<option value="${esc(cat)}" ${bestiaryFilters.category === cat ? 'selected' : ''}>${esc(cat)}</option>`).join('')}
-          </select>
-        </label>
-      </div>
-
-      <div class="row">
-        <label style="max-width:160px">Filtrar por nível exato
-          <input id="beastLevelFilter" type="number" min="1" value="${esc(bestiaryFilters.level)}" placeholder="Todos">
-        </label>
-        <label class="check-label" style="margin-top:16px">
-          <input type="checkbox" id="beastBossFilter" ${bestiaryFilters.bossOnly ? 'checked' : ''}>
-          Apenas chefes
-        </label>
-        <button type="button" class="secondary small-btn" id="clearBeastFiltersBtn" style="margin-top:16px">Limpar filtros</button>
-      </div>
-
-      <div class="cards" style="margin-top:6px">
-        ${cardsHtml}
-      </div>
-    </div>
-  `);
-
-  $('#newBeastBtn').onclick = () => openBeastForm(null, selectForBattleOnly);
-  $('#beastSearchInput').oninput = e => {
-    bestiaryFilters.search = e.target.value;
-    openBestiary(selectForBattleOnly);
-  };
-  $('#beastCategoryFilter').onchange = e => {
-    bestiaryFilters.category = e.target.value;
-    openBestiary(selectForBattleOnly);
-  };
-  $('#beastLevelFilter').oninput = e => {
-    bestiaryFilters.level = e.target.value;
-    openBestiary(selectForBattleOnly);
-  };
-  $('#beastBossFilter').onchange = e => {
-    bestiaryFilters.bossOnly = e.target.checked;
-    openBestiary(selectForBattleOnly);
-  };
-  $('#clearBeastFiltersBtn').onclick = () => {
-    bestiaryFilters = { search: '', category: 'ALL', level: '', bossOnly: false };
-    openBestiary(selectForBattleOnly);
-  };
-
-  document.querySelectorAll('[data-beast-add]').forEach(btn => {
-    btn.onclick = () => {
-      addCreatureToBattle(btn.dataset.beastAdd);
-      if (selectForBattleOnly) {
-        close();
-      } else {
-        openBestiary(false);
-      }
-    };
-  });
-
-  document.querySelectorAll('[data-beast-view]').forEach(btn => {
-    btn.onclick = () => openBeastDetail(btn.dataset.beastView, selectForBattleOnly);
-  });
-
-  document.querySelectorAll('[data-beast-edit]').forEach(btn => {
-    btn.onclick = () => openBeastForm(btn.dataset.beastEdit, selectForBattleOnly);
-  });
-
-  document.querySelectorAll('[data-beast-del]').forEach(btn => {
-    btn.onclick = () => {
-      const id = btn.dataset.beastDel;
-      const target = bestiary.find(x => x.id === id);
-      if (!target) return;
-      if (!confirm(`Excluir "${target.name}" do Bestiário? Cópias já adicionadas em batalhas não serão apagadas.`)) return;
-      bestiary = bestiary.filter(x => x.id !== id);
-      saveBestiary();
-      openBestiary(selectForBattleOnly);
-    };
-  });
-}
-
-function openBeastDetail(creatureId, selectForBattleOnly = false) {
-  const c = bestiary.find(x => x.id === creatureId);
-  if (!c) return;
-  const r = c.rewards || {};
-  const rewardLines = [
-    r.xp ? `<b>Experiência:</b> ${esc(r.xp)}` : '',
-    r.gold ? `<b>Ouro:</b> ${esc(r.gold)}` : '',
-    r.materials ? `<b>Materiais:</b> ${esc(r.materials)}` : '',
-    r.equipment ? `<b>Equipamentos:</b> ${esc(r.equipment)}` : '',
-    r.items ? `<b>Itens:</b> ${esc(r.items)}` : ''
-  ].filter(Boolean);
-
-  const skillsHtml = (c.skills || []).length
-    ? c.skills.map(s => `
-        <div class="skill">
-          <div class="row between"><b>${esc(s.name)}</b><span class="tag">${skillAttrBadge(s)} • Custo ${s.cost} Mana • Recarga ${s.cooldown}</span></div>
-          <div class="small muted">Potência base: <b>${s.power}</b></div>
-          ${s.description ? `<div class="small" style="margin-top:4px">${esc(s.description)}</div>` : ''}
-        </div>
-      `).join('')
-    : '<p class="small muted">Nenhuma habilidade cadastrada.</p>';
-
-  modal(`Ficha — ${c.name}`, `
-    <div class="formstack">
-      ${c.image ? `<img src="${c.image}" alt="${esc(c.name)}" class="bestiary-detail-img">` : ''}
-      <div class="row">
-        <span class="tag">${esc(c.category)}</span>
-        <span class="tag">Nível ${c.level}</span>
-        ${c.isBoss ? '<span class="tag boss-tag">★ Chefe</span>' : ''}
-      </div>
-      <div class="grid2">
-        <div class="stat">HP: <b>${c.hp}/${c.maxHp}</b></div>
-        <div class="stat">Mana: <b>${c.mana}/${c.maxMana}</b></div>
-      </div>
-      <div class="grid3">
-        <div class="stat">Força: <b>${c.str}</b></div>
-        <div class="stat">Magia: <b>${c.magic}</b></div>
-        <div class="stat">Defesa: <b>${c.def}</b></div>
-      </div>
-      <div><div class="tiny">DESCRIÇÃO</div><div class="small">${esc(c.description || 'Sem descrição.')}</div></div>
-      <div><div class="tiny">HISTÓRIA / INFORMAÇÕES ADICIONAIS</div><div class="small">${esc(c.history || 'Sem informações adicionais.')}</div></div>
-      <div class="grid2">
-        <div><div class="tiny">RESISTÊNCIAS</div><div class="small">${esc(c.resistances || 'Nenhuma informada')}</div></div>
-        <div><div class="tiny">FRAQUEZAS</div><div class="small">${esc(c.weaknesses || 'Nenhuma informada')}</div></div>
-      </div>
-      <div>
-        <div class="tiny">RECOMPENSAS CONFIGURÁVEIS</div>
-        <div class="small">${rewardLines.length ? rewardLines.join('<br>') : 'Nenhuma recompensa configurada.'}</div>
-      </div>
-      <div>
-        <div class="tiny">HABILIDADES</div>
-        ${skillsHtml}
-      </div>
-      <div class="row" style="margin-top:6px">
-        <button type="button" id="detailAddBattleBtn">⚔️ Adicionar à batalha</button>
-        <button type="button" class="secondary" id="detailEditBtn">Editar ficha</button>
-        <button type="button" class="secondary" id="detailBackBtn">← Voltar ao Bestiário</button>
-      </div>
-    </div>
-  `);
-
-  $('#detailAddBattleBtn').onclick = () => {
-    addCreatureToBattle(c.id);
-    if (selectForBattleOnly) close();
-    else openBeastDetail(c.id, false);
-  };
-  $('#detailEditBtn').onclick = () => openBeastForm(c.id, selectForBattleOnly);
-  $('#detailBackBtn').onclick = () => openBestiary(selectForBattleOnly);
-}
-
-function openBeastForm(creatureId = null, selectForBattleOnly = false) {
-  const existing = creatureId ? bestiary.find(x => x.id === creatureId) : null;
-  const c = existing ? normalizeBestiaryCreature(existing) : normalizeBestiaryCreature({
-    name: '',
-    image: '',
-    category: 'Monstros',
-    isBoss: false,
-    description: '',
-    history: '',
-    level: 1,
-    hp: 60,
-    maxHp: 60,
-    mana: 50,
-    maxMana: 50,
-    str: 10,
-    magic: 10,
-    def: 5,
-    skills: [],
-    resistances: '',
-    weaknesses: '',
-    rewards: { xp: '', gold: '', materials: '', equipment: '', items: '' }
-  });
-
-  let currentImageData = c.image || '';
-
-  modal(existing ? `Editar criatura — ${c.name}` : 'Cadastrar criatura no Bestiário', `
-    <form id="beastForm" class="formstack">
-      <label>Nome *<input name="name" required value="${esc(c.name)}" placeholder="Ex.: Dragão das Sombras"></label>
-
-      <div class="grid2">
-        <label>Categoria
-          <select name="category">
-            ${BESTIARY_CATEGORIES.map(cat => `<option value="${esc(cat)}" ${c.category === cat ? 'selected' : ''}>${esc(cat)}</option>`).join('')}
-          </select>
-        </label>
-        <label>Nível<input name="level" type="number" min="1" value="${c.level}"></label>
-      </div>
-
-      <label class="check-label">
-        <input type="checkbox" name="isBoss" ${c.isBoss ? 'checked' : ''}>
-        Marcar como Chefe (selo especial e filtro de chefes)
-      </label>
-
-      <div class="formstack">
-        <label>Imagem ou ilustração (URL ou arquivo local)
-          <input name="imageUrl" type="text" value="${esc(c.image && !c.image.startsWith('data:') ? c.image : '')}" placeholder="https://... ou selecione um arquivo abaixo">
-        </label>
-        <div class="row">
-          <input id="beastImageFile" type="file" accept="image/*" style="flex:1">
-          <button type="button" class="secondary small-btn" id="clearBeastImageBtn">Remover imagem</button>
-        </div>
-        <div id="beastImagePreview">
-          ${currentImageData ? `<img src="${currentImageData}" alt="Prévia" class="bestiary-detail-img">` : '<div class="bestiary-placeholder">Sem ilustração selecionada</div>'}
-        </div>
-      </div>
-
-      <label>Descrição<textarea name="description" placeholder="Aparência, comportamento ou resumo da criatura">${esc(c.description)}</textarea></label>
-      <label>História ou informações adicionais<textarea name="history" placeholder="Lore, origem, habitat ou notas do mestre">${esc(c.history)}</textarea></label>
-
-      <div class="grid2">
-        <label>HP atual<input name="hp" type="number" min="0" value="${c.hp}"></label>
-        <label>HP máximo<input name="maxHp" type="number" min="1" value="${c.maxHp}"></label>
-      </div>
-      <div class="grid2">
-        <label>Mana atual<input name="mana" type="number" min="0" value="${c.mana}"></label>
-        <label>Mana máxima<input name="maxMana" type="number" min="0" value="${c.maxMana}"></label>
-      </div>
-      <div class="grid3">
-        <label>Força<input name="str" type="number" value="${c.str}"></label>
-        <label>Magia<input name="magic" type="number" value="${c.magic}"></label>
-        <label>Defesa<input name="def" type="number" value="${c.def}"></label>
-      </div>
-
-      <div class="grid2">
-        <label>Resistências<input name="resistances" value="${esc(c.resistances)}" placeholder="Ex.: Fogo, Veneno"></label>
-        <label>Fraquezas<input name="weaknesses" value="${esc(c.weaknesses)}" placeholder="Ex.: Luz, Gelo"></label>
-      </div>
-
-      <div class="notice">
-        <b>Recompensas configuráveis</b> (campos livres — sem regras automáticas impostas):
-      </div>
-      <div class="grid2">
-        <label>Experiência<input name="rewXp" value="${esc(c.rewards.xp)}" placeholder="Ex.: 250 XP"></label>
-        <label>Ouro<input name="rewGold" value="${esc(c.rewards.gold)}" placeholder="Ex.: 120 moedas"></label>
-      </div>
-      <div class="grid3">
-        <label>Materiais<input name="rewMaterials" value="${esc(c.rewards.materials)}" placeholder="Ex.: Escama sombria"></label>
-        <label>Equipamentos<input name="rewEquipment" value="${esc(c.rewards.equipment)}" placeholder="Ex.: Adaga da noite"></label>
-        <label>Itens<input name="rewItems" value="${esc(c.rewards.items)}" placeholder="Ex.: Poção maior"></label>
-      </div>
-
-      <div class="row between">
-        <h3>Habilidades de combate</h3>
-        <button type="button" class="secondary small-btn" id="beastAddSkillBtn">+ Habilidade</button>
-      </div>
-      <div id="beastSkillList">${(c.skills || []).map((s, i) => skillEditor(s, i)).join('')}</div>
-
-      <div class="row" style="margin-top:8px">
-        <button type="submit">Salvar no Bestiário</button>
-        <button type="button" class="secondary" id="cancelBeastFormBtn">Cancelar</button>
-      </div>
-    </form>
-  `);
-
-  const renderPreview = () => {
-    $('#beastImagePreview').innerHTML = currentImageData
-      ? `<img src="${currentImageData}" alt="Prévia" class="bestiary-detail-img">`
-      : '<div class="bestiary-placeholder">Sem ilustração selecionada</div>';
-  };
-
-  $('#beastForm [name="imageUrl"]').oninput = e => {
-    const val = e.target.value.trim();
-    if (val) currentImageData = val;
-    else if (!currentImageData.startsWith('data:')) currentImageData = '';
-    renderPreview();
-  };
-
-  $('#beastImageFile').onchange = e => {
-    const file = e.target.files && e.target.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = ev => {
-      currentImageData = String(ev.target.result || '');
-      $('#beastForm [name="imageUrl"]').value = '';
-      renderPreview();
-    };
-    reader.readAsDataURL(file);
-  };
-
-  $('#clearBeastImageBtn').onclick = () => {
-    currentImageData = '';
-    $('#beastForm [name="imageUrl"]').value = '';
-    $('#beastImageFile').value = '';
-    renderPreview();
-  };
-
-  $('#beastAddSkillBtn').onclick = () => {
-    $('#beastSkillList').insertAdjacentHTML(
-      'beforeend',
-      skillEditor({
-        name: '',
-        description: '',
-        type: 'physical',
-        power: 5,
-        cost: 0,
-        cooldown: 0,
-        useStr: true,
-        useMagic: false,
-        cooldownLeft: 0
-      }, $('#beastSkillList').children.length)
-    );
-  };
-
-  $('#cancelBeastFormBtn').onclick = () => openBestiary(selectForBattleOnly);
-
-  $('#beastForm').onsubmit = e => {
-    e.preventDefault();
-    const fd = new FormData(e.target);
-    const d = Object.fromEntries(fd);
-    const name = String(d.name || '').trim();
-    if (!name) {
-      alert('Informe o nome da criatura.');
-      return;
-    }
-
-    const urlInput = String(d.imageUrl || '').trim();
-    const finalImage = urlInput || currentImageData || '';
-
-    const skillData = [...$('#beastSkillList').querySelectorAll('.skill')].map(el => {
-      const useStr = el.querySelector('[data-s=useStr]').checked;
-      const useMagic = el.querySelector('[data-s=useMagic]').checked;
-      return {
-        name: el.querySelector('[data-s=name]').value.trim(),
-        description: el.querySelector('[data-s=description]').value.trim(),
-        type: useMagic && !useStr ? 'magic' : 'physical',
-        power: +el.querySelector('[data-s=power]').value || 0,
-        cost: Math.max(0, +el.querySelector('[data-s=cost]').value || 0),
-        cooldown: Math.max(0, +el.querySelector('[data-s=cooldown]').value || 0),
-        useStr,
-        useMagic,
-        bonus: useStr || useMagic,
-        cooldownLeft: 0
-      };
-    }).filter(s => s.name);
-
-    const record = normalizeBestiaryCreature({
-      id: existing ? existing.id : undefined,
-      name,
-      image: finalImage,
-      category: d.category,
-      isBoss: fd.has('isBoss'),
-      description: d.description,
-      history: d.history,
-      level: d.level,
-      hp: d.hp,
-      maxHp: d.maxHp,
-      mana: d.mana,
-      maxMana: d.maxMana,
-      str: d.str,
-      magic: d.magic,
-      def: d.def,
-      skills: skillData,
-      resistances: d.resistances,
-      weaknesses: d.weaknesses,
-      rewards: {
-        xp: d.rewXp,
-        gold: d.rewGold,
-        materials: d.rewMaterials,
-        equipment: d.rewEquipment,
-        items: d.rewItems
-      }
-    });
-
-    if (existing) {
-      const idx = bestiary.findIndex(x => x.id === existing.id);
-      if (idx !== -1) bestiary[idx] = record;
-    } else {
-      bestiary.unshift(record);
-    }
-    saveBestiary();
-    openBestiary(selectForBattleOnly);
-  };
-}
-
-// Inicialização e eventos do Tema e Bestiário
-applyTheme(activeThemeId, { persist: true });
-$('#themeSelect').onchange = e => {
-  draftThemeOverride = null;
-  applyTheme(e.target.value, { persist: true });
-};
-$('#openThemeCustomizerBtn').onclick = () => openThemeCustomizer(activeThemeId, false);
-$('#openBestiaryBtn').onclick = () => openBestiary(false);
-$('#addFromBestiaryBtn').onclick = () => openBestiary(true);
-
-// ==========================================
-// ESTADO DO JOGO E PERSISTÊNCIA
-// ==========================================
 const fresh = () => ({ units: [], active: 0, round: 1, log: [], heal: 10, mana: 10, chest: [] });
 let state;
 try {
@@ -2039,6 +745,7 @@ function ensureBaseStats(u) {
 
 state.units.forEach(ensureBaseStats);
 
+// Pilha de desfazer ações (mantida em memória e persistida com limite seguro)
 let undoStack = [];
 try {
   const savedUndo = JSON.parse(localStorage.getItem('m7undo') || '[]');
@@ -2223,6 +930,7 @@ function openInventory(unitIndex=state.active) {
   const u=state.units[unitIndex]; if(!u)return;
   ensureBaseStats(u);
   const inv=u.inventory;
+  const equipped=Object.entries(u.equipment||{}).filter(([,id])=>id);
   const slots=EQUIP_SLOTS.map(([key,label])=>{const id=u.equipment[key],it=inv.find(x=>x.id===id);return `<div class="effect-item"><span><b>${label}:</b> ${it?esc(it.name):'<span class="muted">Vazio</span>'}</span>${it?`<button class="secondary small-btn" data-unequip="${key}">Retirar</button>`:''}</div>`}).join('');
   const items=inv.map((it,i)=>`<div class="skill"><div class="row between"><b>${esc(it.name)} <span class="tag">x${+it.qty||0}</span></b><span class="tag">${esc(it.category)}</span></div><div class="small muted">${esc(it.desc||'Sem descrição')}</div><div class="tiny">${it.kind==='consumable'?`Consumível: +${+it.hp||0} HP / +${+it.mana||0} Mana`:`Bônus: Força +${+it.bonus?.str||0}, Magia +${+it.bonus?.magic||0}, Defesa +${+it.bonus?.def||0}`}</div><div class="row" style="margin-top:7px"><button class="secondary small-btn" data-edit-item="${i}">Editar</button>${it.kind==='consumable'?`<button class="small-btn" data-use-item="${i}">Usar</button>`:`<button class="small-btn" data-equip-item="${i}">Equipar</button>`}<button class="secondary small-btn" data-send-item="${i}">Enviar ao baú</button><button class="danger small-btn" data-remove-item="${i}">Excluir</button></div></div>`).join('')||'<p class="small muted">Este inventário está vazio.</p>';
   const st=effectiveStats(u);
@@ -2325,6 +1033,7 @@ function clampWindowPosition() {
   const w = rect.width || Math.min(winState.width, vw - 20);
   const h = rect.height || 300;
 
+  // Garante que pelo menos 80px da janela e o cabeçalho fiquem visíveis dentro da tela
   const minX = Math.min(10, vw - w);
   const maxX = Math.max(10, vw - Math.max(120, Math.min(w, vw * 0.4)));
   const minY = 6;
@@ -2380,6 +1089,7 @@ function resetFloatingWindow() {
   applyWindowDimensions();
 }
 
+// Arrastar cabeçalho da janela flutuante (mouse e toque)
 (() => {
   const header = $('#dialogHeader');
   const dlg = $('#dialogBox');
@@ -2410,6 +1120,7 @@ function resetFloatingWindow() {
     window.addEventListener('pointercancel', onUp);
   });
 
+  // Redimensionar pelo canto inferior direito
   const resizer = $('#resizeHandle');
   resizer.addEventListener('pointerdown', e => {
     if (!winState.floating) return;
@@ -2438,6 +1149,7 @@ function resetFloatingWindow() {
     window.addEventListener('pointercancel', onUp);
   });
 
+  // Botões de aumentar/diminuir/centralizar janela
   $('#winShrink').onclick = () => {
     winState.width = Math.max(260, winState.width - 45);
     if (winState.height) winState.height = Math.max(200, winState.height - 40);
@@ -2450,6 +1162,7 @@ function resetFloatingWindow() {
   };
   $('#winReset').onclick = resetFloatingWindow;
 
+  // Gesto de pinça com dois dedos no celular para ampliar/reduzir a janela
   let pinchStartDist = 0;
   let pinchStartWidth = 0;
   let pinchStartHeight = null;
@@ -2500,10 +1213,6 @@ function modal(title, content, options = {}) {
 }
 
 function close() {
-  if (draftThemeOverride) {
-    draftThemeOverride = null;
-    applyTheme(activeThemeId, { persist: true });
-  }
   $('#modal').classList.remove('open');
   winState.floating = false;
   applyWindowDimensions();
@@ -2680,6 +1389,7 @@ function openUnit(index = null) {
     clamp(obj);
 
     if (isNew) {
+      // Participantes novos entram no final da lista sem alterar a ordem existente
       state.units.push(obj);
       if (state.units.length === 1) state.active = 0;
       addLog(`${esc(obj.name)} entrou na batalha.`);
@@ -2903,6 +1613,7 @@ function resolveAttack(result, actor, target, targetIndex, data, skill) {
     return;
   }
 
+  // Salva estado completo antes de aplicar falha normal ou erro crítico
   pushUndoSnapshot(`${actor.name} — ${data.name}`);
   actor.mana = Math.max(0, actor.mana - data.cost);
 
@@ -2958,6 +1669,7 @@ function manualDamage(actor, target, targetIndex, data, result, base, strBonus, 
   `, { floating: true });
 
   const apply = (amount, detail) => {
+    // Registra snapshot completo ANTES de descontar Mana, HP ou iniciar recarga
     pushUndoSnapshot(`${actor.name} — ${data.name}`);
 
     actor.mana = Math.max(0, actor.mana - data.cost);
@@ -3188,6 +1900,7 @@ $('#editBtn').onclick = () => { if (active()) openUnit(state.active); };
 function advance(dir) {
   if (!state.units.length) return;
   pushUndoSnapshot(dir > 0 ? 'Próximo turno' : 'Turno anterior');
+  const prevActive = state.active;
   state.active = (state.active + dir + state.units.length) % state.units.length;
 
   if (dir > 0 && state.active === 0) {
