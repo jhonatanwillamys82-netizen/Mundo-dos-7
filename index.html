@@ -555,6 +555,27 @@ footer {
   .header-wrap { justify-content: center; text-align: center; }
   .header-title { text-align: center; }
 }
+
+/* === v5 Personalizador & Bestiário === */
+.theme-personalizer { display: grid; gap: 12px; }
+.theme-group { border: 1px solid var(--line); border-radius: 10px; padding: 10px; background: var(--panel2); }
+.theme-group h4 { margin: 0 0 8px; color: var(--gold); font-size: 13px; letter-spacing: .04em; }
+.color-row { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; flex-wrap: wrap; }
+.color-row label { flex: 1; min-width: 120px; font-size: 12px; color: var(--muted); }
+.color-row input[type="color"] { width: 42px; height: 32px; border: 1px solid var(--line); border-radius: 6px; padding: 0; background: transparent; cursor: pointer; }
+.color-row input[type="text"] { width: 90px; font-size: 12px; padding: 6px 8px; }
+.bestiary-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; margin-top: 12px; }
+.creature-card { background: var(--unit-bg); border: 1px solid var(--line); border-radius: 12px; padding: 12px; position: relative; transition: border-color .15s; }
+.creature-card:hover { border-color: var(--gold); }
+.creature-card.boss { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold-shadow); }
+.creature-card .boss-badge { position: absolute; top: 8px; right: 8px; background: var(--gold); color: #1a1408; font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 6px; }
+.creature-card h3 { margin: 0 0 4px; font-size: 15px; }
+.creature-card .meta { font-size: 11px; color: var(--muted); margin-bottom: 8px; }
+.creature-card .actions { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+.creature-img { width: 100%; height: 90px; object-fit: cover; border-radius: 8px; background: var(--panel2); margin-bottom: 8px; display: flex; align-items: center; justify-content: center; font-size: 32px; color: var(--muted); }
+.bestiary-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; align-items: center; }
+.bestiary-filters input, .bestiary-filters select { font-size: 13px; }
+#customThemeStyle { /* injected */ }
 </style>
 </head>
 <body>
@@ -573,6 +594,8 @@ footer {
         <option value="light">Branco / Claro</option>
         <option value="black">Preto</option>
       </select>
+      <button type="button" class="secondary small-btn" id="openThemePersonalizer" title="Personalizar cores do tema">🎨 Personalizar</button>
+      <button type="button" class="secondary small-btn" id="openBestiaryBtn" title="Abrir Bestiário">📖 Bestiário</button>
     </div>
   </div>
 </header>
@@ -617,6 +640,38 @@ footer {
       <button class="secondary" id="openChestBtn">Baú do grupo</button>
     </div>
     <div id="inventoryOverview" class="small muted" style="margin-top:8px">Selecione um personagem para administrar seus itens.</div>
+  </section>
+
+  <section class="panel wide" id="bestiaryPanel">
+    <div class="row between">
+      <div>
+        <h2 style="margin-bottom:2px">Bestiário</h2>
+        <div class="tiny">Biblioteca permanente de criaturas. Adicione cópias às batalhas sem alterar a ficha original.</div>
+      </div>
+      <button id="addCreatureBtn">+ Nova criatura</button>
+    </div>
+    <div class="bestiary-filters" style="margin-top:10px">
+      <input type="search" id="bestiarySearch" placeholder="Pesquisar nome..." style="flex:1;min-width:140px">
+      <select id="bestiaryCatFilter">
+        <option value="">Todas categorias</option>
+        <option value="Animais">Animais</option>
+        <option value="Monstros">Monstros</option>
+        <option value="Criaturas sobrenaturais">Criaturas sobrenaturais</option>
+        <option value="NPCs">NPCs</option>
+      </select>
+      <select id="bestiaryBossFilter">
+        <option value="">Todos</option>
+        <option value="boss">Somente chefes</option>
+        <option value="normal">Sem chefes</option>
+      </select>
+      <select id="bestiaryLevelFilter">
+        <option value="">Qualquer nível</option>
+        <option value="1-5">Nível 1–5</option>
+        <option value="6-10">Nível 6–10</option>
+        <option value="11+">Nível 11+</option>
+      </select>
+    </div>
+    <div id="bestiaryGrid" class="bestiary-grid"></div>
   </section>
 
   <section class="panel">
@@ -682,7 +737,9 @@ footer {
 
 <script>
 const $ = s => document.querySelector(s);
+const escEarly = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
+const BUILTIN_THEMES = ['default', 'blue', 'light', 'black'];
 const THEME_COLORS = {
   default: '#171923',
   blue: '#0a172e',
@@ -690,18 +747,321 @@ const THEME_COLORS = {
   black: '#000000'
 };
 
-function applyTheme(theme) {
-  const valid = ['default', 'blue', 'light', 'black'].includes(theme) ? theme : 'default';
-  document.documentElement.setAttribute('data-theme', valid);
-  const meta = $('#metaThemeColor');
-  if (meta) meta.setAttribute('content', THEME_COLORS[valid]);
+// Default CSS variable values for each built-in theme (for personalizer reset/preview)
+const THEME_DEFAULTS = {
+  default: {
+    '--bg': '#101219', '--bg-grad': 'radial-gradient(ellipse at top, #222638 0, #101219 55%)',
+    '--header-bg': '#141722dd', '--panel': '#1b1f2b', '--panel-grad': 'linear-gradient(145deg, #202534, #191d28)',
+    '--panel2': '#242a39', '--unit-bg': '#151a25', '--input-bg': '#111520', '--line': '#343b4d',
+    '--gold': '#d7ad62', '--gold-shadow': '#d7ad6240', '--btn-bg': '#4a3a25', '--btn-border': '#6b5738',
+    '--btn-text': '#fff4df', '--danger-bg': '#48272b', '--danger-border': '#784047', '--danger-text': '#ffdce0',
+    '--notice-bg': '#30291e', '--notice-border': '#6a593b', '--notice-text': '#f0d7a7',
+    '--text': '#f3f0e8', '--muted': '#a8afbd', '--bar-bg': '#353b49', '--green': '#65c995',
+    '--red': '#e47777', '--blue': '#7eb9ee', '--shadow': '0 8px 24px rgba(0, 0, 0, 0.25)',
+    '--modal-backdrop': 'rgba(0, 0, 0, 0.65)'
+  },
+  blue: {
+    '--bg': '#081224', '--bg-grad': 'radial-gradient(ellipse at top, #12284d 0, #081224 60%)',
+    '--header-bg': '#0a172ee6', '--panel': '#0f203d', '--panel-grad': 'linear-gradient(145deg, #13284b, #0d1c36)',
+    '--panel2': '#173059', '--unit-bg': '#0b182e', '--input-bg': '#071020', '--line': '#234375',
+    '--gold': '#5ec2ff', '--gold-shadow': '#5ec2ff44', '--btn-bg': '#184e8a', '--btn-border': '#3b82d6',
+    '--btn-text': '#eef7ff', '--danger-bg': '#4d1f2d', '--danger-border': '#8c3850', '--danger-text': '#ffdce5',
+    '--notice-bg': '#102a4f', '--notice-border': '#2c62a8', '--notice-text': '#cce6ff',
+    '--text': '#ebf4ff', '--muted': '#98b4d8', '--bar-bg': '#1c355e', '--green': '#4ade80',
+    '--red': '#f87171', '--blue': '#38bdf8', '--shadow': '0 8px 24px rgba(2, 10, 28, 0.45)',
+    '--modal-backdrop': 'rgba(3, 10, 24, 0.72)'
+  },
+  light: {
+    '--bg': '#f2f4f8', '--bg-grad': 'radial-gradient(ellipse at top, #ffffff 0, #e8ecf3 65%)',
+    '--header-bg': '#ffffffeb', '--panel': '#ffffff', '--panel-grad': 'linear-gradient(145deg, #ffffff, #f7f9fc)',
+    '--panel2': '#e9eef6', '--unit-bg': '#f8fafd', '--input-bg': '#ffffff', '--line': '#cbd5e1',
+    '--gold': '#8c5a12', '--gold-shadow': '#8c5a1233', '--btn-bg': '#8c5a12', '--btn-border': '#70460b',
+    '--btn-text': '#ffffff', '--danger-bg': '#fee2e2', '--danger-border': '#ef4444', '--danger-text': '#991b1b',
+    '--notice-bg': '#fef3c7', '--notice-border': '#d97706', '--notice-text': '#78350f',
+    '--text': '#1e293b', '--muted': '#475569', '--bar-bg': '#cbd5e1', '--green': '#16a34a',
+    '--red': '#dc2626', '--blue': '#0284c7', '--shadow': '0 6px 20px rgba(15, 23, 42, 0.08)',
+    '--modal-backdrop': 'rgba(15, 23, 42, 0.45)'
+  },
+  black: {
+    '--bg': '#000000', '--bg-grad': 'linear-gradient(180deg, #070707 0, #000000 100%)',
+    '--header-bg': '#050505eb', '--panel': '#0c0c0c', '--panel-grad': 'linear-gradient(145deg, #111111, #080808)',
+    '--panel2': '#181818', '--unit-bg': '#090909', '--input-bg': '#030303', '--line': '#2a2a2a',
+    '--gold': '#e5c17b', '--gold-shadow': '#e5c17b38', '--btn-bg': '#262118', '--btn-border': '#6e5936',
+    '--btn-text': '#fff7e6', '--danger-bg': '#2e1114', '--danger-border': '#6e262d', '--danger-text': '#ffd6da',
+    '--notice-bg': '#17140e', '--notice-border': '#524329', '--notice-text': '#ebd4a7',
+    '--text': '#f5f5f5', '--muted': '#9e9e9e', '--bar-bg': '#242424', '--green': '#4ade80',
+    '--red': '#f87171', '--blue': '#60a5fa', '--shadow': '0 8px 24px rgba(0, 0, 0, 0.8)',
+    '--modal-backdrop': 'rgba(0, 0, 0, 0.82)'
+  }
+};
+
+const COLOR_GROUPS = [
+  { title: 'Fundos', vars: [
+    { key: '--bg', label: 'Fundo principal' },
+    { key: '--header-bg', label: 'Fundo do cabeçalho' },
+    { key: '--panel', label: 'Fundo dos painéis' },
+    { key: '--panel2', label: 'Fundo secundário / cartões' },
+    { key: '--unit-bg', label: 'Fundo dos participantes' },
+    { key: '--input-bg', label: 'Fundo dos campos' }
+  ]},
+  { title: 'Botões', vars: [
+    { key: '--btn-bg', label: 'Fundo dos botões' },
+    { key: '--btn-border', label: 'Borda dos botões' },
+    { key: '--btn-text', label: 'Texto dos botões' },
+    { key: '--danger-bg', label: 'Botão de exclusão (fundo)' },
+    { key: '--danger-border', label: 'Botão de exclusão (borda)' },
+    { key: '--danger-text', label: 'Botão de exclusão (texto)' }
+  ]},
+  { title: 'Textos', vars: [
+    { key: '--text', label: 'Texto principal' },
+    { key: '--muted', label: 'Texto secundário / descrições' },
+    { key: '--gold', label: 'Destaques / títulos dourados' }
+  ]},
+  { title: 'Outros elementos', vars: [
+    { key: '--line', label: 'Bordas e linhas' },
+    { key: '--bar-bg', label: 'Fundo das barras (HP/Mana)' },
+    { key: '--green', label: 'Barra de HP / positivo' },
+    { key: '--red', label: 'Dano / negativo' },
+    { key: '--blue', label: 'Barra de Mana / mágico' },
+    { key: '--notice-bg', label: 'Avisos (fundo)' },
+    { key: '--notice-border', label: 'Avisos (borda)' },
+    { key: '--notice-text', label: 'Avisos (texto)' },
+    { key: '--modal-backdrop', label: 'Fundo de modais' }
+  ]}
+];
+
+let customThemes = {};
+try {
+  customThemes = JSON.parse(localStorage.getItem('m7customThemes') || '{}') || {};
+} catch (e) { customThemes = {}; }
+
+function saveCustomThemes() {
+  try { localStorage.setItem('m7customThemes', JSON.stringify(customThemes)); } catch (e) {}
+}
+
+function getThemeVars(themeId) {
+  if (BUILTIN_THEMES.includes(themeId)) return { ...THEME_DEFAULTS[themeId] };
+  if (customThemes[themeId] && customThemes[themeId].vars) return { ...customThemes[themeId].vars };
+  return { ...THEME_DEFAULTS.default };
+}
+
+function injectCustomVars(vars) {
+  let styleEl = document.getElementById('customThemeStyle');
+  if (!styleEl) {
+    styleEl = document.createElement('style');
+    styleEl.id = 'customThemeStyle';
+    document.head.appendChild(styleEl);
+  }
+  const rules = Object.entries(vars).map(([k, v]) => `${k}:${v};`).join('');
+  styleEl.textContent = `:root{${rules}}`;
+}
+
+function clearCustomVars() {
+  const styleEl = document.getElementById('customThemeStyle');
+  if (styleEl) styleEl.textContent = '';
+}
+
+function populateThemeSelect(selected) {
   const sel = $('#themeSelect');
-  if (sel && sel.value !== valid) sel.value = valid;
+  if (!sel) return;
+  const current = selected || sel.value || 'default';
+  sel.innerHTML = `
+    <option value="default">Padrão</option>
+    <option value="blue">Azul</option>
+    <option value="light">Branco / Claro</option>
+    <option value="black">Preto</option>
+    ${Object.keys(customThemes).map(id => `<option value="${id}">${escEarly(customThemes[id].name || id)}</option>`).join('')}
+  `;
+  sel.value = current;
+  if (sel.value !== current && !BUILTIN_THEMES.includes(current) && !customThemes[current]) {
+    sel.value = 'default';
+  }
+}
+
+function applyTheme(theme) {
+  const isBuiltin = BUILTIN_THEMES.includes(theme);
+  const isCustom = !isBuiltin && customThemes[theme];
+  const valid = isBuiltin || isCustom ? theme : 'default';
+
+  if (isBuiltin) {
+    document.documentElement.setAttribute('data-theme', valid);
+    clearCustomVars();
+  } else if (isCustom) {
+    document.documentElement.setAttribute('data-theme', 'default'); // base
+    injectCustomVars(customThemes[valid].vars || THEME_DEFAULTS.default);
+  } else {
+    document.documentElement.setAttribute('data-theme', 'default');
+    clearCustomVars();
+  }
+
+  const meta = $('#metaThemeColor');
+  if (meta) {
+    const vars = getThemeVars(valid);
+    meta.setAttribute('content', vars['--header-bg'] || vars['--bg'] || THEME_COLORS.default);
+  }
+  populateThemeSelect(valid);
   try { localStorage.setItem('m7theme', valid); } catch (e) {}
 }
 
+function openThemePersonalizer() {
+  const currentTheme = localStorage.getItem('m7theme') || 'default';
+  const baseVars = getThemeVars(currentTheme);
+  let workingVars = { ...baseVars };
+  let editingId = BUILTIN_THEMES.includes(currentTheme) ? null : currentTheme;
+  let themeName = editingId ? (customThemes[editingId]?.name || 'Tema personalizado') : 'Novo tema';
+
+  const buildForm = () => {
+    const groupsHtml = COLOR_GROUPS.map(g => `
+      <div class="theme-group">
+        <h4>${g.title}</h4>
+        ${g.vars.map(v => {
+          const val = workingVars[v.key] || '#000000';
+          // For gradients or complex, show as text only; color picker for simple hex
+          const isSimpleColor = /^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/.test(val) || /^rgba?\(/.test(val);
+          return `
+            <div class="color-row" data-var="${v.key}">
+              <label>${v.label}</label>
+              ${isSimpleColor && val.startsWith('#') ? `<input type="color" value="${val.length === 9 ? val.slice(0,7) : val}" data-color="${v.key}">` : ''}
+              <input type="text" value="${esc(val)}" data-hex="${v.key}" placeholder="#hex ou valor CSS">
+            </div>`;
+        }).join('')}
+      </div>
+    `).join('');
+
+    return `
+      <div class="theme-personalizer">
+        <div class="notice">Altere as cores abaixo. A pré-visualização é aplicada imediatamente. Salve para criar ou atualizar um tema personalizado.</div>
+        <label>Nome do tema<input id="themeNameInput" value="${esc(themeName)}" placeholder="Ex.: Tema Roxo"></label>
+        <div class="row" style="margin:8px 0;flex-wrap:wrap;gap:6px">
+          <button type="button" id="saveThemeBtn">Salvar tema</button>
+          <button type="button" class="secondary" id="saveAsNewThemeBtn">Salvar como novo</button>
+          <button type="button" class="secondary" id="duplicateThemeBtn">Duplicar</button>
+          ${editingId ? '<button type="button" class="danger" id="deleteThemeBtn">Excluir tema</button>' : ''}
+          <button type="button" class="secondary" id="resetThemePreviewBtn">Restaurar padrão atual</button>
+        </div>
+        ${groupsHtml}
+        <div class="row" style="margin-top:12px">
+          <button type="button" class="secondary" id="closePersonalizer">Fechar</button>
+        </div>
+      </div>
+    `;
+  };
+
+  modal('Personalizador de Temas', buildForm());
+
+  const applyPreview = () => {
+    injectCustomVars(workingVars);
+    document.documentElement.setAttribute('data-theme', 'default');
+  };
+  applyPreview();
+
+  const bindInputs = () => {
+    document.querySelectorAll('[data-color]').forEach(inp => {
+      inp.oninput = () => {
+        const key = inp.dataset.color;
+        workingVars[key] = inp.value;
+        const hexInp = document.querySelector(`[data-hex="${key}"]`);
+        if (hexInp) hexInp.value = inp.value;
+        applyPreview();
+      };
+    });
+    document.querySelectorAll('[data-hex]').forEach(inp => {
+      inp.onchange = () => {
+        const key = inp.dataset.hex;
+        workingVars[key] = inp.value.trim();
+        const colorInp = document.querySelector(`[data-color="${key}"]`);
+        if (colorInp && /^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/.test(inp.value.trim())) {
+          colorInp.value = inp.value.trim();
+        }
+        applyPreview();
+      };
+    });
+  };
+  bindInputs();
+
+  $('#themeNameInput').oninput = e => { themeName = e.target.value; };
+
+  $('#saveThemeBtn').onclick = () => {
+    const name = ($('#themeNameInput').value || 'Tema personalizado').trim();
+    if (!name) { alert('Informe um nome para o tema.'); return; }
+    if (editingId) {
+      customThemes[editingId] = { name, vars: { ...workingVars } };
+    } else {
+      const id = 'custom-' + Date.now();
+      customThemes[id] = { name, vars: { ...workingVars } };
+      editingId = id;
+    }
+    saveCustomThemes();
+    applyTheme(editingId);
+    alert('Tema salvo: ' + name);
+    // refresh modal content a bit
+    $('#themeNameInput').value = name;
+  };
+
+  $('#saveAsNewThemeBtn').onclick = () => {
+    const name = ($('#themeNameInput').value || 'Tema personalizado').trim() + ' (cópia)';
+    const id = 'custom-' + Date.now();
+    customThemes[id] = { name, vars: { ...workingVars } };
+    saveCustomThemes();
+    editingId = id;
+    themeName = name;
+    applyTheme(id);
+    alert('Novo tema criado: ' + name);
+    $('#themeNameInput').value = name;
+  };
+
+  if ($('#duplicateThemeBtn')) {
+    $('#duplicateThemeBtn').onclick = () => {
+      const name = (themeName || 'Tema') + ' (cópia)';
+      const id = 'custom-' + Date.now();
+      customThemes[id] = { name, vars: { ...workingVars } };
+      saveCustomThemes();
+      editingId = id;
+      themeName = name;
+      applyTheme(id);
+      alert('Tema duplicado: ' + name);
+      $('#themeNameInput').value = name;
+    };
+  }
+
+  if ($('#deleteThemeBtn')) {
+    $('#deleteThemeBtn').onclick = () => {
+      if (!editingId || !confirm('Excluir este tema personalizado?')) return;
+      delete customThemes[editingId];
+      saveCustomThemes();
+      applyTheme('default');
+      close();
+      alert('Tema excluído.');
+    };
+  }
+
+  $('#resetThemePreviewBtn').onclick = () => {
+    const base = BUILTIN_THEMES.includes(currentTheme) ? currentTheme : 'default';
+    workingVars = { ...THEME_DEFAULTS[base] };
+    // rebuild would be ideal, but for simplicity re-apply and update inputs
+    document.querySelectorAll('[data-hex]').forEach(inp => {
+      const key = inp.dataset.hex;
+      if (workingVars[key]) inp.value = workingVars[key];
+    });
+    document.querySelectorAll('[data-color]').forEach(inp => {
+      const key = inp.dataset.color;
+      if (workingVars[key] && workingVars[key].startsWith('#')) inp.value = workingVars[key].slice(0,7);
+    });
+    applyPreview();
+  };
+
+  $('#closePersonalizer').onclick = () => {
+    // restore the saved theme
+    applyTheme(localStorage.getItem('m7theme') || 'default');
+    close();
+  };
+}
+
+// Initial theme
+populateThemeSelect(localStorage.getItem('m7theme') || 'default');
 applyTheme(localStorage.getItem('m7theme') || 'default');
 $('#themeSelect').onchange = e => applyTheme(e.target.value);
+if ($('#openThemePersonalizer')) $('#openThemePersonalizer').onclick = openThemePersonalizer;
 
 const fresh = () => ({ units: [], active: 0, round: 1, log: [], heal: 10, mana: 10, chest: [] });
 let state;
@@ -858,6 +1218,7 @@ function render() {
 
   $('#log').innerHTML = state.log.map(x => `<p>${esc(x)}</p>`).join('') || '<p>A batalha ainda não começou.</p>';
   renderInventoryOverview();
+  if (typeof renderBestiary === 'function') renderBestiary();
 
   $('#nextBtn').disabled = !state.units.length;
   $('#prevBtn').disabled = !state.units.length;
@@ -1980,6 +2341,322 @@ $('#exportBtn').onclick = () => {
 $('#basicBtn').onclick = () => startAttack(false);
 $('#skillBtn').onclick = () => startAttack(true);
 
+
+// ========== BESTIÁRIO v5 ==========
+let bestiary = [];
+try {
+  bestiary = JSON.parse(localStorage.getItem('m7bestiary') || '[]') || [];
+  if (!Array.isArray(bestiary)) bestiary = [];
+} catch (e) { bestiary = []; }
+
+function saveBestiary() {
+  try { localStorage.setItem('m7bestiary', JSON.stringify(bestiary)); } catch (e) {}
+}
+
+function renderBestiary() {
+  const grid = $('#bestiaryGrid');
+  if (!grid) return;
+  const q = ($('#bestiarySearch')?.value || '').toLowerCase().trim();
+  const cat = $('#bestiaryCatFilter')?.value || '';
+  const bossF = $('#bestiaryBossFilter')?.value || '';
+  const lvlF = $('#bestiaryLevelFilter')?.value || '';
+
+  let list = bestiary.slice();
+  if (q) list = list.filter(c => (c.name || '').toLowerCase().includes(q));
+  if (cat) list = list.filter(c => c.category === cat);
+  if (bossF === 'boss') list = list.filter(c => !!c.isBoss);
+  if (bossF === 'normal') list = list.filter(c => !c.isBoss);
+  if (lvlF === '1-5') list = list.filter(c => (c.level || 1) <= 5);
+  if (lvlF === '6-10') list = list.filter(c => (c.level || 1) >= 6 && (c.level || 1) <= 10);
+  if (lvlF === '11+') list = list.filter(c => (c.level || 1) >= 11);
+
+  if (!list.length) {
+    grid.innerHTML = '<p class="small muted" style="grid-column:1/-1">Nenhuma criatura encontrada. Clique em "+ Nova criatura" para cadastrar.</p>';
+    return;
+  }
+
+  grid.innerHTML = list.map(c => {
+    const imgHtml = c.image
+      ? `<img class="creature-img" src="${esc(c.image)}" alt="${esc(c.name)}" onerror="this.outerHTML='<div class=\\'creature-img\\'>🐉</div>'">`
+      : `<div class="creature-img">🐉</div>`;
+    return `
+      <div class="creature-card ${c.isBoss ? 'boss' : ''}" data-creature-id="${esc(c.id)}">
+        ${c.isBoss ? '<span class="boss-badge">CHEFE</span>' : ''}
+        ${imgHtml}
+        <h3>${esc(c.name)}</h3>
+        <div class="meta">${esc(c.category || '—')} · Nível ${c.level || 1}</div>
+        <div class="stat">HP ${c.maxHp || 0} · Mana ${c.maxMana || 0}</div>
+        <div class="actions">
+          <button class="small-btn" data-bestiary-view="${esc(c.id)}">Ver</button>
+          <button class="secondary small-btn" data-bestiary-edit="${esc(c.id)}">Editar</button>
+          <button class="secondary small-btn" data-bestiary-add="${esc(c.id)}" title="Adicionar cópia à batalha atual">+ Batalha</button>
+          <button class="danger small-btn" data-bestiary-del="${esc(c.id)}">Excluir</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  grid.querySelectorAll('[data-bestiary-view]').forEach(b => b.onclick = () => openCreatureView(b.dataset.bestiaryView));
+  grid.querySelectorAll('[data-bestiary-edit]').forEach(b => b.onclick = () => openCreatureEditor(b.dataset.bestiaryEdit));
+  grid.querySelectorAll('[data-bestiary-add]').forEach(b => b.onclick = () => addCreatureToBattle(b.dataset.bestiaryAdd));
+  grid.querySelectorAll('[data-bestiary-del]').forEach(b => b.onclick = () => {
+    const id = b.dataset.bestiaryDel;
+    const c = bestiary.find(x => x.id === id);
+    if (!c || !confirm(`Excluir permanentemente "${c.name}" do Bestiário?\n\nCópias já presentes em batalhas NÃO serão afetadas.`)) return;
+    bestiary = bestiary.filter(x => x.id !== id);
+    saveBestiary();
+    renderBestiary();
+  });
+}
+
+function openCreatureView(id) {
+  const c = bestiary.find(x => x.id === id);
+  if (!c) return;
+  const skillsHtml = (c.skills || []).map(s => `
+    <div class="skill" style="margin-bottom:8px">
+      <b>${esc(s.name)}</b> [${skillAttrBadge(s)}] · Pot ${s.power ?? 0} · Mana ${s.cost ?? 0} · CD ${s.cooldown ?? 0}
+      ${s.description ? `<div class="small muted">${esc(s.description)}</div>` : ''}
+    </div>
+  `).join('') || '<p class="small muted">Nenhuma habilidade.</p>';
+
+  modal(`Ficha — ${esc(c.name)}`, `
+    <div class="formstack">
+      ${c.isBoss ? '<div class="notice">★ Esta criatura é marcada como CHEFE</div>' : ''}
+      <div class="grid2">
+        <div><span class="tiny">CATEGORIA</span><div>${esc(c.category)}</div></div>
+        <div><span class="tiny">NÍVEL</span><div>${c.level || 1}</div></div>
+      </div>
+      <div class="grid3">
+        <div class="stat">HP máx<br><b>${c.maxHp}</b></div>
+        <div class="stat">Mana máx<br><b>${c.maxMana}</b></div>
+        <div class="stat">Defesa<br><b>${c.def}</b></div>
+      </div>
+      <div class="grid3">
+        <div class="stat">Força<br><b>${c.str}</b></div>
+        <div class="stat">Magia<br><b>${c.magic}</b></div>
+      </div>
+      ${c.description ? `<div><span class="tiny">DESCRIÇÃO</span><p class="small">${esc(c.description)}</p></div>` : ''}
+      ${c.lore ? `<div><span class="tiny">HISTÓRIA</span><p class="small">${esc(c.lore)}</p></div>` : ''}
+      ${c.resistances ? `<div><span class="tiny">RESISTÊNCIAS</span><p class="small">${esc(c.resistances)}</p></div>` : ''}
+      ${c.weaknesses ? `<div><span class="tiny">FRAQUEZAS</span><p class="small">${esc(c.weaknesses)}</p></div>` : ''}
+      ${c.rewards ? `<div><span class="tiny">RECOMPENSAS</span><p class="small">${esc(c.rewards)}</p></div>` : ''}
+      ${c.notes ? `<div><span class="tiny">OBSERVAÇÕES</span><p class="small">${esc(c.notes)}</p></div>` : ''}
+      <h3>Habilidades</h3>
+      ${skillsHtml}
+      <div class="row" style="margin-top:12px">
+        <button id="addThisToBattle">Adicionar à batalha</button>
+        <button class="secondary" id="editThisCreature">Editar ficha</button>
+        <button class="secondary" id="closeCreatureView">Fechar</button>
+      </div>
+    </div>
+  `);
+  $('#addThisToBattle').onclick = () => { close(); addCreatureToBattle(id); };
+  $('#editThisCreature').onclick = () => { close(); openCreatureEditor(id); };
+  $('#closeCreatureView').onclick = close;
+}
+
+function openCreatureEditor(id = null) {
+  const isNew = !id;
+  const c = isNew ? {
+    id: 'creature-' + Date.now(),
+    name: '',
+    category: 'Monstros',
+    isBoss: false,
+    level: 1,
+    maxHp: 60,
+    maxMana: 50,
+    str: 5,
+    magic: 0,
+    def: 2,
+    description: '',
+    lore: '',
+    resistances: '',
+    weaknesses: '',
+    rewards: '',
+    notes: '',
+    image: '',
+    skills: []
+  } : JSON.parse(JSON.stringify(bestiary.find(x => x.id === id) || {}));
+
+  if (!c.id) c.id = 'creature-' + Date.now();
+
+  const skills = c.skills || [];
+
+  modal(isNew ? 'Nova criatura' : 'Editar criatura', `
+    <form id="creatureForm" class="formstack">
+      <label>Nome<input name="name" required value="${esc(c.name)}" placeholder="Ex.: Dragão das Sombras"></label>
+      <div class="grid2">
+        <label>Categoria
+          <select name="category">
+            <option ${c.category === 'Animais' ? 'selected' : ''}>Animais</option>
+            <option ${c.category === 'Monstros' ? 'selected' : ''}>Monstros</option>
+            <option ${c.category === 'Criaturas sobrenaturais' ? 'selected' : ''}>Criaturas sobrenaturais</option>
+            <option ${c.category === 'NPCs' ? 'selected' : ''}>NPCs</option>
+          </select>
+        </label>
+        <label>Nível<input name="level" type="number" min="1" value="${c.level || 1}"></label>
+      </div>
+      <label class="check-label"><input name="isBoss" type="checkbox" ${c.isBoss ? 'checked' : ''}> É chefe?</label>
+      <label>URL da imagem (opcional)<input name="image" value="${esc(c.image || '')}" placeholder="https://..."></label>
+      <div class="grid2">
+        <label>HP máximo<input name="maxHp" type="number" min="1" value="${c.maxHp || 60}"></label>
+        <label>Mana máxima<input name="maxMana" type="number" min="0" value="${c.maxMana || 50}"></label>
+      </div>
+      <div class="grid3">
+        <label>Força<input name="str" type="number" value="${c.str || 0}"></label>
+        <label>Magia<input name="magic" type="number" value="${c.magic || 0}"></label>
+        <label>Defesa<input name="def" type="number" value="${c.def || 0}"></label>
+      </div>
+      <label>Descrição<textarea name="description">${esc(c.description || '')}</textarea></label>
+      <label>História / Lore<textarea name="lore">${esc(c.lore || '')}</textarea></label>
+      <label>Resistências<textarea name="resistances">${esc(c.resistances || '')}</textarea></label>
+      <label>Fraquezas<textarea name="weaknesses">${esc(c.weaknesses || '')}</textarea></label>
+      <label>Recompensas<textarea name="rewards" placeholder="XP, ouro, itens...">${esc(c.rewards || '')}</textarea></label>
+      <label>Observações<textarea name="notes">${esc(c.notes || '')}</textarea></label>
+
+      <div class="row between" style="margin-top:10px">
+        <h3 style="margin:0">Habilidades</h3>
+        <button type="button" class="secondary small-btn" id="addCreatureSkill">+ Habilidade</button>
+      </div>
+      <div id="creatureSkillList">${skills.map((s, i) => skillEditor(s, i)).join('')}</div>
+
+      <div class="row" style="margin-top:14px">
+        <button type="submit">Salvar no Bestiário</button>
+        <button type="button" class="secondary" id="cancelCreature">Cancelar</button>
+      </div>
+    </form>
+  `);
+
+  $('#addCreatureSkill').onclick = () => {
+    const list = $('#creatureSkillList');
+    const i = list.querySelectorAll('.skill').length;
+    list.insertAdjacentHTML('beforeend', skillEditor({ name: '', power: 5, cost: 0, cooldown: 0, useStr: true, useMagic: false, description: '' }, i));
+  };
+
+  $('#cancelCreature').onclick = close;
+
+  $('#creatureForm').onsubmit = e => {
+    e.preventDefault();
+    const fd = new FormData(e.target);
+    const obj = {
+      id: c.id,
+      name: (fd.get('name') || '').trim(),
+      category: fd.get('category') || 'Monstros',
+      isBoss: !!e.target.querySelector('[name=isBoss]')?.checked,
+      level: Number(fd.get('level')) || 1,
+      maxHp: Number(fd.get('maxHp')) || 60,
+      maxMana: Number(fd.get('maxMana')) || 0,
+      str: Number(fd.get('str')) || 0,
+      magic: Number(fd.get('magic')) || 0,
+      def: Number(fd.get('def')) || 0,
+      description: (fd.get('description') || '').trim(),
+      lore: (fd.get('lore') || '').trim(),
+      resistances: (fd.get('resistances') || '').trim(),
+      weaknesses: (fd.get('weaknesses') || '').trim(),
+      rewards: (fd.get('rewards') || '').trim(),
+      notes: (fd.get('notes') || '').trim(),
+      image: (fd.get('image') || '').trim(),
+      skills: []
+    };
+    if (!obj.name) { alert('Informe o nome.'); return; }
+
+    document.querySelectorAll('#creatureSkillList .skill').forEach(skEl => {
+      const get = k => skEl.querySelector(`[data-s="${k}"]`);
+      const name = (get('name')?.value || '').trim();
+      if (!name) return;
+      obj.skills.push({
+        name,
+        description: get('description')?.value || '',
+        power: Number(get('power')?.value) || 0,
+        cost: Number(get('cost')?.value) || 0,
+        cooldown: Number(get('cooldown')?.value) || 0,
+        useStr: !!get('useStr')?.checked,
+        useMagic: !!get('useMagic')?.checked,
+        cooldownLeft: 0
+      });
+    });
+
+    const idx = bestiary.findIndex(x => x.id === obj.id);
+    if (idx >= 0) bestiary[idx] = obj;
+    else bestiary.push(obj);
+    saveBestiary();
+    close();
+    renderBestiary();
+    addLog(`Criatura "${obj.name}" ${isNew ? 'cadastrada' : 'atualizada'} no Bestiário.`);
+  };
+}
+
+function addCreatureToBattle(id) {
+  const c = bestiary.find(x => x.id === id);
+  if (!c) { alert('Criatura não encontrada no Bestiário.'); return; }
+
+  // Deep independent copy
+  const copy = {
+    name: c.name,
+    kind: 'Monstro',
+    race: c.category || '',
+    className: c.isBoss ? 'Chefe' : '',
+    level: c.level || 1,
+    hp: Number(c.maxHp) || 60,
+    maxHp: Number(c.maxHp) || 60,
+    mana: Number(c.maxMana) || 0,
+    maxMana: Number(c.maxMana) || 0,
+    str: Number(c.str) || 0,
+    magic: Number(c.magic) || 0,
+    def: Number(c.def) || 0,
+    effects: [],
+    skills: (c.skills || []).map(s => ({
+      name: s.name,
+      description: s.description || '',
+      power: Number(s.power) || 0,
+      cost: Number(s.cost) || 0,
+      cooldown: Number(s.cooldown) || 0,
+      useStr: !!s.useStr,
+      useMagic: !!s.useMagic,
+      cooldownLeft: 0
+    })),
+    inventory: [],
+    equipment: { weapon: null, armor: null, accessory1: null, accessory2: null },
+    baseStats: {
+      maxHp: Number(c.maxHp) || 60,
+      maxMana: Number(c.maxMana) || 0,
+      str: Number(c.str) || 0,
+      magic: Number(c.magic) || 0,
+      def: Number(c.def) || 0
+    },
+    fromBestiary: c.id // optional reference, not used for mutation
+  };
+
+  // If same name already exists, append number
+  const sameNameCount = state.units.filter(u => u.name === copy.name || u.name.startsWith(copy.name + ' #')).length;
+  if (sameNameCount > 0) {
+    copy.name = `${copy.name} #${sameNameCount + 1}`;
+  }
+
+  ensureBaseStats(copy);
+  pushUndoSnapshot('Adicionar criatura do Bestiário');
+  state.units.push(copy);
+  if (state.units.length === 1) state.active = 0;
+  addLog(`${esc(copy.name)} foi adicionado à batalha a partir do Bestiário.`);
+  save();
+  render();
+  alert(`"${copy.name}" adicionado à batalha como cópia independente.`);
+}
+
+// Wire bestiary UI
+if ($('#addCreatureBtn')) $('#addCreatureBtn').onclick = () => openCreatureEditor();
+if ($('#openBestiaryBtn')) $('#openBestiaryBtn').onclick = () => {
+  const panel = $('#bestiaryPanel');
+  if (panel) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+};
+['bestiarySearch', 'bestiaryCatFilter', 'bestiaryBossFilter', 'bestiaryLevelFilter'].forEach(id => {
+  const el = $('#' + id);
+  if (el) el.oninput = el.onchange = renderBestiary;
+});
+
+// Initial render of bestiary will be called from main render or here
+
+renderBestiary();
 render();
 
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {

@@ -1,4 +1,4 @@
-const CACHE = 'm7-combat-v4-inventory';
+const CACHE = 'm7-combat-v5-themes-bestiary';
 const FILES = ['./', './index.html', './manifest.webmanifest'];
 
 self.addEventListener('install', e => {
