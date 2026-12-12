@@ -1,4 +1,4 @@
-const CACHE = 'm7-combat-v6-gallery-themes';
+const CACHE = 'm7-combat-v6-gallery-fix1';
 const FILES = ['./', './index.html', './manifest.webmanifest'];
 
 self.addEventListener('install', e => {

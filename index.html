@@ -2350,7 +2350,7 @@ function openCreatureEditor(id = null) {
           <button type="button" class="secondary small-btn" id="selectCreatureImageBtn">📷 Selecionar imagem</button>
           <button type="button" class="secondary small-btn" id="removeCreatureImageBtn" style="${c.image ? '' : 'display:none'}">Remover imagem</button>
         </div>
-        <input type="file" id="creatureImageFile" accept="image/*" style="display:none" capture="environment">
+        <input type="file" id="creatureImageFile" accept="image/*" style="display:none">
         <input type="hidden" name="image" id="creatureImageData" value="${esc(c.image || '')}">
         <p class="tiny muted" style="margin-top:4px">Escolha uma foto da galeria. A imagem será comprimida e salva junto com a ficha.</p>
       </div>
